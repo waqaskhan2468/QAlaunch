@@ -65,6 +65,7 @@ const INDEXABLE_PAGES = [
 	'app/compare/page.tsx',
 	'app/contact/page.tsx',
 	'app/fix/page.tsx',
+	'app/qa-testing-cost/page.tsx',
 	'app/tools/page.tsx',
 	'app/for-bolt/page.tsx',
 	'app/for-lovable/page.tsx',

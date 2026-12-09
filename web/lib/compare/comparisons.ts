@@ -122,9 +122,18 @@ export const LIGHTHOUSE: CompareConfig = {
 export const FREELANCER: CompareConfig = {
 	slug: 'hiring-a-qa-tester',
 	name: 'Hiring a QA Tester',
-	title: 'Hiring a QA Tester: Cost vs Automated Scan',
+	/**
+	 * Retitled 2026-12-09. The previous title, "Hiring a QA Tester: Cost vs
+	 * Automated Scan", earned 3 clicks from 1,971 impressions at position 6.4 —
+	 * 0.15% CTR, against roughly 5% expected at that position. The diagnosis:
+	 * this page ranks for "qa testing pricing" and "qa testing cost", and
+	 * promised a vendor comparison to people who had just asked what something
+	 * costs. It does carry rates further down, but nothing in the snippet said
+	 * so. The title now leads with the number those searchers came for.
+	 */
+	title: 'What a QA Tester Costs: $25–75/hr, and When a Scan Will Do',
 	description:
-		`A freelance QA tester costs hundreds and takes days. A scan costs ${formatPackagePrice('basic')} and takes minutes. An honest look at which one your site actually needs.`,
+		`Freelance QA testers charge about $25–75 an hour, or a few hundred for a one-off site audit. A scan costs ${formatPackagePrice('basic')} and takes minutes. Real figures for both, and an honest look at which your site needs.`,
 	ogTitle: 'QAlaunch vs Hiring a QA Tester: Which Does Your Site Need?',
 	ogDescription:
 		'A human tester is better at judgement, logged-in flows and business logic. A scan is better at speed, cost and repeating after every change.',
@@ -185,6 +194,11 @@ export const FREELANCER: CompareConfig = {
 		},
 	],
 	related: [
+		// First, deliberately. This page ranks on page one for "qa testing
+		// pricing" and "qa testing cost"; the calculator is what those searchers
+		// are actually looking for, and an internal link from a position-6 page
+		// is the strongest signal available to get it indexed and ranking.
+		{ href: '/qa-testing-cost', label: 'estimate your own QA cost in four questions' },
 		{ href: '/blog/contact-form-not-working', label: 'why contact forms fail silently' },
 		{ href: '/pricing', label: 'QAlaunch pricing' },
 	],
