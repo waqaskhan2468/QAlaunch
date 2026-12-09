@@ -208,6 +208,42 @@ export const expertEnquirySchema = z.object({
 
 export type ExpertEnquiryData = z.infer<typeof expertEnquirySchema>;
 
+/**
+ * Enquiry from the QA cost calculator.
+ *
+ * The highest-value lead this site can produce. Everything else here sells a
+ * one-time report measured in tens of dollars; this one arrives from someone
+ * who has just been shown a four-figure quote and pressed on anyway.
+ *
+ * The four estimate fields are carried from the calculator, not typed, so the
+ * reply can open with the quote they already saw instead of asking them to
+ * describe their project twice. They are plain strings rather than the shared
+ * union types on purpose: a stale enum in a browser tab must not be able to
+ * reject a real lead, and nothing downstream branches on their value.
+ */
+export const qaEnquirySchema = z.object({
+	name: singleLine(120, 'Name').min(1, 'Name is required.'),
+	email: z
+		.string()
+		.trim()
+		.min(1, 'Email is required.')
+		.email('Enter a valid email address.')
+		.max(160),
+	/** Optional: plenty of real enquiries arrive before anything is deployed. */
+	websiteUrl: singleLine(300, 'Website').optional(),
+	/** Optional one-liner about the project, so the first reply can be useful. */
+	note: singleLine(600, 'Note').optional(),
+	/** What they chose in the calculator, and the band they were shown. */
+	estimateKind: singleLine(40, 'Project type').optional(),
+	estimateSize: singleLine(40, 'Project size').optional(),
+	estimateEngagement: singleLine(40, 'Engagement').optional(),
+	estimateCoverage: singleLine(40, 'Coverage').optional(),
+	estimateQuoted: singleLine(60, 'Quoted range').optional(),
+	company: honeypot,
+});
+
+export type QaEnquiryData = z.infer<typeof qaEnquirySchema>;
+
 export type ScanPackage = z.infer<typeof scanPackageSchema>;
 export type WebsiteType = z.infer<typeof websiteTypeSchema>;
 export type ScanStatus = z.infer<typeof scanStatusSchema>;

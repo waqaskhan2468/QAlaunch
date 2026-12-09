@@ -31,6 +31,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      // Targets "qa testing pricing" / "qa testing cost" — 1,760 impressions a
+      // quarter at position 5 that currently earn zero clicks. Highest priority
+      // of any non-homepage URL because it is the only page on this domain
+      // aimed at a visitor with a four-figure budget rather than a $19 one.
+      url: `${baseUrl}/qa-testing-cost`,
+      lastModified: new Date('2026-12-09'),
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
+    {
       url: `${baseUrl}/contact`,
       lastModified: new Date('2026-05-07'),
       changeFrequency: 'monthly',
