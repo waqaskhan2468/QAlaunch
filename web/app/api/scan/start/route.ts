@@ -13,6 +13,7 @@ import { queueScanJob } from '@/lib/api/queue-scan-job';
 import { editorUrlMessage, validateScanTarget } from '@/lib/scan/validate-target';
 import { isBlockedDomain } from '@/lib/scan/blocklist';
 import { logFunnelEvent } from '@/lib/analytics/funnel';
+import { FREE_SCAN_DISABLED_MESSAGE, freeScansEnabled } from '@/lib/scan/free-scan-flag';
 
 export const runtime = 'nodejs';
 
@@ -57,6 +58,13 @@ export const POST = asyncHandler(async (req: Request) => {
 
 	const { url, package: pkg, email, acknowledgePublicOnly, attribution, sourceScanId } =
 		parsed.data;
+
+	// Free previews are off (see lib/scan/free-scan-flag). Refused here, before
+	// any fetch or database work, so a direct POST cannot start one either: the
+	// buttons are gone from the site, but the cost was always in this route.
+	if (pkg === 'free' && !freeScansEnabled()) {
+		throw new AppError(403, 'free_scan_disabled', FREE_SCAN_DISABLED_MESSAGE);
+	}
 	const normalized = normalizeUrl(url);
 
 	if (isPrivateUrl(normalized)) {

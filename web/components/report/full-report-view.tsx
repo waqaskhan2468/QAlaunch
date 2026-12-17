@@ -171,7 +171,7 @@ export function FullReportView({
 								<Link
 									href='/#audit-input'
 									className='inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/5 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/10'>
-									Scan my own site free →
+									Test my own site →
 								</Link>
 							) : null}
 						</div>
@@ -267,14 +267,14 @@ export function FullReportView({
 							Get this report for your own website
 						</h2>
 						<p className='mx-auto mt-2 max-w-lg text-[14px] text-body'>
-							Start with the free scan — it shows 3 of the issues found at no cost. The full
-							report, with every issue, its evidence and its fix, is {formatPackagePrice('basic')}{' '}
-							one-time for your homepage.
+							The same test on your site: a real browser at desktop and phone size, then a
+							report with every issue, its evidence and its fix. {formatPackagePrice('basic')}{' '}
+							one-time for your homepage, ready in about 5 minutes.
 						</p>
 						<Link
 							href='/#audit-input'
 							className='mt-5 inline-flex items-center justify-center rounded-xl bg-brand px-6 py-3 text-sm font-extrabold text-white transition hover:-translate-y-0.5 hover:bg-brand-mid'>
-							Scan my website free →
+							Test my website →
 						</Link>
 					</div>
 				) : null}

@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 	return {
 		alternates: { canonical: `/fix/${info.slug}` },
 		title,
-		description: `${info.blurb} Step-by-step fixes from a QA engineer, plus a free real-browser scan to check your own site.`,
+		description: `${info.blurb} Step-by-step fixes from a QA engineer, plus a real-browser test to check your own site.`,
 	}
 }
 
@@ -79,7 +79,7 @@ export default async function PlatformHubPage({ params }: { params: Params }) {
 						))}
 					</ul>
 
-					<ScanBox heading="Not sure what's wrong? Scan your site free" />
+					<ScanBox heading="Not sure what's wrong? Test your site" />
 
 					{info.landing || info.posts?.length ? (
 						<p className="mt-8 text-sm text-[#5b6472]">

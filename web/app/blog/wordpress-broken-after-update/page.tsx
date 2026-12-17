@@ -50,7 +50,7 @@ const FAQS = [
   },
   {
     q: 'Can QAlaunch catch WordPress bugs automatically?',
-    a: 'Yes — QAlaunch opens your live site in a real cloud browser as an anonymous visitor, at desktop and mobile widths, and checks for layout breaks, broken links and buttons, and functional issues like forms that don\'t respond correctly — regardless of what theme, plugin, or page builder is running underneath. Run it after any update you\'re unsure about. Free scan, about two minutes, no signup.',
+    a: 'Yes — QAlaunch opens your live site in a real cloud browser as an anonymous visitor, at desktop and mobile widths, and checks for layout breaks, broken links and buttons, and functional issues like forms that don\'t respond correctly — regardless of what theme, plugin, or page builder is running underneath. Run it after any update you\'re unsure about. No signup, and the report is ready in about five minutes.',
   },
 ]
 
@@ -268,7 +268,7 @@ export default function WordPressBrokenAfterUpdatePost() {
             opens your live WordPress site in a real cloud browser as an anonymous visitor —
             no admin login, no cache — and checks it at desktop and mobile widths for layout
             breaks, broken links and buttons, and functional issues. Run it after any update
-            you&apos;re not sure about. Free scan, about two minutes, no signup.
+            you&apos;re not sure about. No signup, and the report is ready in about five minutes.
           </p>
           <p className="text-sm text-[#3b4253]">
             More on WordPress-specific issues in our{' '}

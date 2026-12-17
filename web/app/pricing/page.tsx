@@ -6,7 +6,6 @@ import { PricingGrid } from '@/components/pricing/pricing-grid';
 import { formatPackagePrice, plans } from '@/components/pricing/pricing-plans';
 import { faqPageSchema, jsonLd, pricingProductSchema } from '@/lib/seo/structured-data';
 import { FAQ, type FAQItem } from '@/components/home/faq';
-import { FreeVsPaidTable } from '@/components/audit/free-vs-paid';
 
 export const metadata: Metadata = {
 	alternates: { canonical: '/pricing' },
@@ -30,8 +29,8 @@ const productSchema = pricingProductSchema(
 
 const pricingFaqs: FAQItem[] = [
 	{
-		q: 'How long does the full audit take?',
-		a: 'The free preview takes about 2 minutes. A full paid report is usually ready within 5 minutes of payment, and the PDF download link arrives by email as soon as it is.',
+		q: 'How long does the audit take?',
+		a: 'A report is usually ready within 5 minutes of payment, and the PDF download link arrives by email as soon as it is.',
 	},
 	{
 		q: 'What counts as one "page"?',
@@ -71,7 +70,6 @@ export default function PricingPage() {
 				<section className='px-5 py-20 md:px-12 md:py-24'>
 					<div className='mx-auto max-w-7xl'>
 						<PricingGrid />
-						<FreeVsPaidTable className='mx-auto mt-14 max-w-3xl' />
 					</div>
 				</section>
 

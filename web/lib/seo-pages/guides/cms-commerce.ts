@@ -255,7 +255,7 @@ export const GUIDES: FixGuide[] = [
 		scanFlags: [
 			'Horizontal scrolling or overflow at phone width, spotted from the 390px screenshot and visual review.',
 			'Elements that overlap, are cut off or sit partly off-screen on mobile.',
-			'The free scan covers the homepage only; if the overflow is on product or collection templates, those pages need to be in a paid report to be checked.',
+			'The Homepage plan covers the homepage only; if the overflow is on product or collection templates, those pages need a larger plan to be checked.',
 		],
 		faqs: [
 			{
@@ -745,7 +745,7 @@ export const GUIDES: FixGuide[] = [
 			'Overlapping or hidden elements at phone width, such as something covering the header, from the 390px screenshot and visual review.',
 			'Menus that do not fit the screen and tap targets that are too cramped.',
 			'JavaScript errors from scripts added through Code Injection.',
-			'The free scan checks the homepage; a menu that fails only on other pages needs those pages in a paid report.',
+			'The Homepage plan checks the homepage; a menu that fails only on other pages needs a larger plan that includes them.',
 		],
 		faqs: [
 			{

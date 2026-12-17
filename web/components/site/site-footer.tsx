@@ -2,11 +2,11 @@ import Image from "next/image"
 import Link from "next/link"
 
 const productLinks = [
-  { href: "/result", label: "Free Website Audit" },
+  { href: "/#audit-input", label: "Website Audit" },
   { href: "/pricing", label: "Pricing" },
   { href: "/compare", label: "Compare" },
   { href: "/sample-report", label: "Sample Report" },
-  { href: "/tools", label: "Free Tools" },
+  { href: "/tools", label: "Testing Tools" },
   { href: "/fix", label: "Fix Guides" },
 ]
 

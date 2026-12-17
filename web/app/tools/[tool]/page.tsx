@@ -13,7 +13,7 @@ import { faqPageSchema, jsonLd, ORGANIZATION, SITE_URL } from "@/lib/seo/structu
 
 /**
  * Scanner-first landing pages for tool-intent searches ("mobile friendly
- * test", "AI website tester"). The free scan sits above the fold; the copy
+ * test", "AI website tester"). The scan box sits above the fold; the copy
  * below explains what it checks and, honestly, what it can't.
  */
 
@@ -69,7 +69,7 @@ export default async function ToolPage({ params }: { params: Params }) {
 				dangerouslySetInnerHTML={{
 					__html: jsonLd(
 						breadcrumbSchema([
-							{ name: "Free tools", path: "/tools" },
+							{ name: "Tools", path: "/tools" },
 							{ name: tool.h1, path: `/tools/${tool.slug}` },
 						]),
 					),
@@ -81,7 +81,7 @@ export default async function ToolPage({ params }: { params: Params }) {
 					<div className="max-w-2xl mx-auto">
 						<nav aria-label="Breadcrumb" className="text-[13px] text-[#8a96ad] mb-4">
 							<Link href="/tools" className="font-semibold text-[#22c55e] hover:underline">
-								Free tools
+								Tools
 							</Link>
 						</nav>
 						<h1 className="text-3xl md:text-5xl font-extrabold leading-tight tracking-tight mb-4">{tool.h1}</h1>
@@ -155,7 +155,7 @@ export default async function ToolPage({ params }: { params: Params }) {
 					) : null}
 
 					<p className="mt-8 text-sm text-[#5b6472]">
-						Other free tools:{" "}
+						Other tools:{" "}
 						{others.map((t, i) => (
 							<span key={t.slug}>
 								{i > 0 ? " · " : ""}

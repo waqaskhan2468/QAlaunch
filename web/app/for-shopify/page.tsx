@@ -10,11 +10,11 @@ import { faqPageSchema, jsonLd } from "@/lib/seo/structured-data"
 
 export const metadata: Metadata = {
   alternates: { canonical: '/for-shopify' },
-title: 'Shopify Store Bug Check — Free 2-Minute Audit',
-  description: 'Free Shopify store audit. A real browser finds broken links, mobile checkout problems, and invisible buttons costing you sales — in 2 minutes, no app needed.',
+title: 'Shopify Store Bug Check — Real-Browser Audit',
+  description: 'Shopify store audit. A real browser finds broken links, mobile checkout problems, and invisible buttons costing you sales. No app needed, report in about 5 minutes.',
   openGraph: {
     title: 'Check Your Shopify Store for Bugs Before Launch',
-    description: 'Free automated audit for Shopify stores. Find the frontend bugs quietly costing you sales — in 2 minutes.',
+    description: 'Automated real-browser audit for Shopify stores. Find the frontend bugs quietly costing you sales.',
     url: 'https://getqalaunch.com/for-shopify',
   },
 }
@@ -28,7 +28,7 @@ const structuredData = {
   operatingSystem: 'Web',
   url: 'https://getqalaunch.com/for-shopify',
   description:
-    'Free automated audit for Shopify stores. Find broken links, mobile checkout issues, invisible buttons, and usability problems costing you sales — in 2 minutes, no signup.',
+    'Automated real-browser audit for Shopify stores. Find broken links, mobile checkout issues, invisible buttons, and usability problems costing you sales. No signup, report in about 5 minutes.',
   offers: {
     '@type': 'AggregateOffer',
     priceCurrency: 'USD',
@@ -95,7 +95,7 @@ const FAQS = [
   },
   {
     q: 'How much does it cost?',
-    a: `The free scan shows your top issues, no signup needed. Full reports are one-time purchases: ${formatPackagePrice('basic')} for your homepage, ${formatPackagePrice('standard')} for up to 5 pages, ${formatPackagePrice('premium')} for up to 10 pages — enough to cover homepage, key collections, a product page, and cart.`,
+    a: `Reports are one-time purchases: ${formatPackagePrice('basic')} for your homepage, ${formatPackagePrice('standard')} for up to 5 pages, ${formatPackagePrice('premium')} for up to 10 pages — enough to cover homepage, key collections, a product page, and cart. No subscription.`,
   },
 ]
 
@@ -131,7 +131,7 @@ export default function ForShopifyPage() {
             you every issue in plain English.
           </p>
           <div id="scan" className="scroll-mt-24 max-w-2xl">
-            <ScanBox tone="dark" heading='Test your Shopify store free' />
+            <ScanBox tone="dark" heading='Test your Shopify store' />
           </div>
         </div>
       </section>
@@ -170,7 +170,7 @@ export default function ForShopifyPage() {
             {[
               { n: '1', t: 'Paste your store URL', d: 'Homepage, a collection, a product page — any public page of your store.' },
               { n: '2', t: 'Real browser audit', d: 'A real cloud browser loads your store on desktop and mobile widths and runs 35+ automated checks plus AI visual review.' },
-              { n: '3', t: 'Plain-English report', d: `Top issues free. Full report covering homepage, collections, product pages and cart from ${formatPackagePrice('basic')}, one-time.` },
+              { n: '3', t: 'Plain-English report', d: `Every issue with where it is, why it matters and how to fix it. Reports covering homepage, collections, product pages and cart from ${formatPackagePrice('basic')}, one-time.` },
             ].map((s) => (
               <div key={s.n} className="flex gap-4">
                 <div className="text-4xl font-extrabold text-[#22c55e] leading-none">{s.n}</div>
@@ -192,10 +192,10 @@ export default function ForShopifyPage() {
 
       <section className="py-12 px-6 bg-[#eef6f0] border-y border-[#d1e9d9]">
         <div className="max-w-xl mx-auto text-center">
-          <h2 className="text-xl font-bold mb-2">Run a free check on your store</h2>
-          <p className="text-sm text-[#5b6472] mb-5">No account needed. Top issues in about 2 minutes.</p>
+          <h2 className="text-xl font-bold mb-2">Test your store in a real browser</h2>
+          <p className="text-sm text-[#5b6472] mb-5">No account needed. Report in about 5 minutes.</p>
           <Link href="#scan" className="inline-block bg-[#09111f] text-white font-bold px-8 py-3 hover:bg-[#1f2c44] transition-colors">
-            Start Free Audit →
+            Test My Site →
           </Link>
         </div>
       </section>
@@ -217,9 +217,9 @@ export default function ForShopifyPage() {
       <section className="bg-[#09111f] text-white py-16 px-6 text-center">
         <div className="max-w-xl mx-auto">
           <h2 className="text-2xl font-bold mb-3">Find what&apos;s costing you sales</h2>
-          <p className="text-[#aab3c8] mb-6">Free scan, no signup. Full report from {formatPackagePrice('basic')}.</p>
+          <p className="text-[#aab3c8] mb-6">No signup. One-time payment from {formatPackagePrice('basic')}, report in about 5 minutes.</p>
           <Link href="#scan" className="inline-block bg-[#22c55e] text-[#06140d] font-bold px-8 py-3 hover:bg-[#16a34a] transition-colors">
-            Audit My Shopify Store Free →
+            Test My Shopify Store →
           </Link>
         </div>
       </section>

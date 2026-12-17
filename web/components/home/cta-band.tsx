@@ -58,8 +58,9 @@ export function CtaBand() {
           <br className="hidden md:block" /> with your website.
         </h2>
         <p className="mx-auto mt-4 max-w-l  text-base leading-relaxed text-white/70 sm:text-lg">
-          Free audit in about 2 minutes. No signup needed. Full expert report from
-          just {formatPackagePrice('basic')}.
+          A real-browser test of your site, reviewed for usability, UI,
+          functionality and mobile. No signup. One-time from{" "}
+          {formatPackagePrice('basic')}, report in about 5 minutes.
         </p>
         <motion.button
           type="button"
@@ -69,7 +70,7 @@ export function CtaBand() {
           transition={{ type: "spring", stiffness: 300, damping: 18 }}
           className="mt-10 inline-flex h-14 items-center justify-center gap-2 rounded-none bg-accent-bright px-10 text-sm font-extrabold tracking-wide text-white shadow-glow-accent hover:bg-accent-emerald hover:shadow-glow-accent-lg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent-bright/35 sm:h-[60px] sm:px-12 sm:text-base"
         >
-          Audit My Website Free
+          Test My Website
           <motion.span
             className="inline-flex"
             animate={{ x: [0, 4, 0] }}

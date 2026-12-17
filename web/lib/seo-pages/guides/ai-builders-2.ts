@@ -1240,7 +1240,7 @@ export const GUIDES: FixGuide[] = [
 			'Horizontal overflow at 390px in the phone screenshot and visual review.',
 			'Text too small to read and tap targets too small or too close together.',
 			'Overlapping or hidden elements and navigation that does not fit at phone width.',
-			'The free scan covers the homepage only; a paid report checks up to 5 or 10 pages, which matters when the AI fixed only one.',
+			'The Homepage plan covers one page; the larger plans check up to 5 or 10 pages, which matters when the AI fixed only one.',
 		],
 		faqs: [
 			{

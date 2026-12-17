@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { Check, Search, UserRound } from 'lucide-react'
 
 import { cn } from '@/lib/utils'
+import { formatPackagePrice } from '@/components/pricing/pricing-plans'
 
 type Status = 'idle' | 'sending' | 'sent' | 'error'
 
@@ -115,7 +116,7 @@ export function NextSteps({
 					</span>
 					<span className='mt-1 text-[13.5px] leading-relaxed text-body'>
 						We open your site in a real browser and test it the way a visitor would —
-						broken links, forms that fail silently, mobile layout. Free for your homepage.
+						broken links, forms that fail silently, mobile layout. One-time from {formatPackagePrice('basic')}.
 					</span>
 				</Link>
 

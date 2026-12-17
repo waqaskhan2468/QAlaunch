@@ -155,7 +155,7 @@ export function ComparePage({ config: cfg }: { config: CompareConfig }) {
 						<h2 className="text-xl font-bold mb-3">{cfg.togetherHeading}</h2>
 						<p className="text-[#3b4253] leading-relaxed mb-6">{cfg.together}</p>
 						<div id="scan" className="scroll-mt-24 max-w-2xl">
-							<ScanBox heading="Test your own site free" />
+							<ScanBox heading="Test your own site" />
 						</div>
 					</div>
 				</section>
@@ -197,12 +197,12 @@ export function ComparePage({ config: cfg }: { config: CompareConfig }) {
 						</h2>
 						<p className="text-[#aab3c8] mb-6">
 							Paste your URL. A real browser checks it on desktop and mobile and
-							reports back in plain English. Free scan, no signup.
+							reports back in plain English. No signup, one-time payment.
 						</p>
 						<Link
 							href="#scan"
 							className="inline-block bg-[#22c55e] text-[#06140d] font-bold px-8 py-3 hover:bg-[#16a34a] transition-colors">
-							Audit My Website Free →
+							Test My Website →
 						</Link>
 					</div>
 				</section>

@@ -131,13 +131,13 @@ export default function AboutPage() {
               See what QAlaunch finds on your site
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg">
-              Free scan in about 2 minutes. No signup needed. Full expert report from just {formatPackagePrice('basic')}.
+              A real-browser test of your site. No signup needed. One-time from {formatPackagePrice('basic')}, report in about 5 minutes.
             </p>
             <Link
               href="/"
               className="mt-10 inline-flex h-14 items-center justify-center gap-2 rounded-none bg-accent-bright px-10 text-sm font-extrabold tracking-wide text-white shadow-glow-accent transition-colors hover:bg-accent-emerald hover:shadow-glow-accent-lg sm:h-[60px] sm:px-12 sm:text-base"
             >
-              Audit My Website Free →
+              Test My Website →
             </Link>
           </div>
         </section>

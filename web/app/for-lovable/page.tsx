@@ -13,11 +13,11 @@ import { faqPageSchema, jsonLd } from "@/lib/seo/structured-data"
 
 export const metadata: Metadata = {
   alternates: { canonical: '/for-lovable' },
-title: 'Lovable App Testing — Find Bugs in 2 Minutes',
-  description: 'Free QA audit for Lovable sites. A real browser finds broken links, mobile layout bugs, invisible buttons, and forms that fail — in 2 minutes, no signup.',
+title: 'Lovable App Testing — Real-Browser Bug Test',
+  description: 'QA audit for Lovable sites. A real browser finds broken links, mobile layout bugs, invisible buttons, and forms that fail. No signup, report in about 5 minutes.',
   openGraph: {
     title: 'Test Your Lovable Website — Find Frontend Bugs Before Launch',
-    description: 'Free automated QA audit for websites built with Lovable. Broken links, mobile issues, usability bugs found in 2 minutes.',
+    description: 'Automated real-browser QA audit for websites built with Lovable. Broken links, mobile issues and usability bugs.',
     url: 'https://getqalaunch.com/for-lovable',
   },
 }
@@ -31,7 +31,7 @@ const structuredData = {
   operatingSystem: 'Web',
   url: 'https://getqalaunch.com/for-lovable',
   description:
-    'Free automated QA audit for websites built with Lovable. Find broken links, mobile layout bugs, invisible CTAs, and usability issues in 2 minutes. No signup.',
+    'Automated real-browser QA audit for websites built with Lovable. Find broken links, mobile layout bugs, invisible CTAs, and usability issues. No signup, report in about 5 minutes.',
   offers: {
     '@type': 'AggregateOffer',
     priceCurrency: 'USD',
@@ -89,8 +89,8 @@ const FAQS = [
     a: 'QAlaunch tests what a real visitor sees: the frontend. It checks whether your forms work, your links go somewhere, and your page renders correctly on mobile. It does not audit code-level security or your database — those need a separate code review.',
   },
   {
-    q: 'Is the free scan really free?',
-    a: `Yes. Paste your URL, get your top issues in about 2 minutes. No account required. Full reports (all pages, PDF) start at ${formatPackagePrice('basic')}, one-time.`,
+    q: 'How much does it cost?',
+    a: `Reports are one-time purchases: ${formatPackagePrice('basic')} for your homepage, ${formatPackagePrice('standard')} for up to 5 pages, ${formatPackagePrice('premium')} for up to 10 pages. No subscription, and a full refund if the report can't be delivered.`,
   },
   {
     q: 'What if my Lovable site is still in preview mode?',
@@ -135,7 +135,7 @@ export default function ForLovablePage() {
             before your visitors find out.
           </p>
           <div id="scan" className="scroll-mt-24 max-w-2xl">
-            <ScanBox tone="dark" heading='Test your Lovable site free' />
+            <ScanBox tone="dark" heading='Test your Lovable site' />
           </div>
         </div>
       </section>
@@ -177,7 +177,7 @@ export default function ForLovablePage() {
             {[
               { n: '1', t: 'Paste your Lovable URL', d: 'Any publicly accessible page — your lovable.app subdomain or custom domain.' },
               { n: '2', t: 'Real browser audit runs', d: 'We open it in a real cloud browser, take desktop and mobile screenshots, and run 35+ automated checks.' },
-              { n: '3', t: 'Get your report', d: `Top issues in the free preview. Full PDF report with every page from ${formatPackagePrice('basic')}, one-time.` },
+              { n: '3', t: 'Get your report', d: `Every issue with where it is, why it matters and how to fix it. PDF by email in about 5 minutes, from ${formatPackagePrice('basic')}, one-time.` },
             ].map((s) => (
               <div key={s.n} className="flex gap-4">
                 <div className="text-4xl font-extrabold text-[#22c55e] leading-none">{s.n}</div>
@@ -194,13 +194,13 @@ export default function ForLovablePage() {
       {/* CTA mid-page */}
       <section className="py-12 px-6 bg-[#eef6f0] border-y border-[#d1e9d9]">
         <div className="max-w-xl mx-auto text-center">
-          <h2 className="text-xl font-bold mb-2">Try it free on your Lovable site</h2>
-          <p className="text-sm text-[#5b6472] mb-5">No account needed. See your top issues in about 2 minutes.</p>
+          <h2 className="text-xl font-bold mb-2">Test your Lovable site in a real browser</h2>
+          <p className="text-sm text-[#5b6472] mb-5">No account needed. Report in about 5 minutes.</p>
           <Link
             href="#scan"
             className="inline-block bg-[#09111f] text-white font-bold px-8 py-3 hover:bg-[#1f2c44] transition-colors"
           >
-            Start Free Audit →
+            Test My Site →
           </Link>
         </div>
       </section>
@@ -224,12 +224,12 @@ export default function ForLovablePage() {
       <section className="bg-[#09111f] text-white py-16 px-6 text-center">
         <div className="max-w-xl mx-auto">
           <h2 className="text-2xl font-bold mb-3">Stop guessing what&apos;s broken</h2>
-          <p className="text-[#aab3c8] mb-6">Free scan, no signup. Full report from {formatPackagePrice('basic')}.</p>
+          <p className="text-[#aab3c8] mb-6">No signup. One-time payment from {formatPackagePrice('basic')}, report in about 5 minutes.</p>
           <Link
             href="#scan"
             className="inline-block bg-[#22c55e] text-[#06140d] font-bold px-8 py-3 hover:bg-[#16a34a] transition-colors"
           >
-            Audit My Lovable Website Free →
+            Test My Lovable Website →
           </Link>
         </div>
       </section>

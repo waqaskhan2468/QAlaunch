@@ -6,6 +6,7 @@ import { SiteFooter } from '@/components/site/site-footer'
 import { SiteNav } from '@/components/site/site-nav'
 import { FIXED_IN, PHP2SHELL } from '@/lib/php-check/php-versions'
 import { faqPageSchema, jsonLd, SITE_URL } from '@/lib/seo/structured-data'
+import { formatPackagePrice } from '@/components/pricing/pricing-plans'
 
 /**
  * PHP version checker.
@@ -286,13 +287,13 @@ export default function Page() {
 						This page reads one response. A full scan opens your site in a real browser
 						and tests the pages you choose — broken links, forms that submit but never
 						arrive, mobile layout failures, and these configuration findings across the
-						whole site, each with a screenshot showing exactly what we saw. Free for your
-						homepage, no signup.
+						whole site, each with a screenshot showing exactly what we saw. One-time from{' '}
+						{formatPackagePrice('basic')}, no signup.
 					</p>
 					<Link
 						href='/?utm_source=php_checker&utm_medium=page'
 						className='mt-5 inline-flex items-center justify-center rounded-xl bg-accent-bright px-6 py-3 text-[15px] font-extrabold text-white transition hover:-translate-y-0.5'>
-						Run a free scan →
+						Test my website →
 					</Link>
 				</section>
 

@@ -307,7 +307,7 @@ export function CheckoutSuccessExperience() {
       <div className="mx-auto max-w-lg px-5 py-16 text-center">
         <p className="font-heading text-lg font-bold text-ink">Wrong page for free audits</p>
         <p className="mt-2 text-sm text-body">
-          This confirmation page is for paid orders. Start a free preview from the homepage.
+          This confirmation page is for paid orders. To have a site tested, start from the homepage.
         </p>
         <Link href="/" className="mt-6 inline-flex rounded-xl bg-brand px-5 py-3 text-sm font-extrabold text-white shadow-glow-brand hover:bg-brand-mid">
           Back to home

@@ -87,7 +87,7 @@ export function PlatformPage({ config: cfg }: { config: PlatformConfig }) {
 							{cfg.intro}
 						</p>
 						<div id="scan" className="scroll-mt-24 max-w-2xl">
-							<ScanBox tone="dark" heading={`Test your ${cfg.name} site free`} />
+							<ScanBox tone="dark" heading={`Test your ${cfg.name} site`} />
 						</div>
 					</div>
 				</section>
@@ -135,7 +135,7 @@ export function PlatformPage({ config: cfg }: { config: PlatformConfig }) {
 								{
 									n: '3',
 									t: 'Get your report',
-									d: `Top issues in the free preview. Full report with every page from ${formatPackagePrice('basic')}, one-time.`,
+									d: `Every issue with where it is, why it matters and how to fix it. PDF by email in about 5 minutes, from ${formatPackagePrice('basic')}, one-time.`,
 								},
 							].map((s) => (
 								<div key={s.n} className="flex gap-4">
@@ -157,12 +157,12 @@ export function PlatformPage({ config: cfg }: { config: PlatformConfig }) {
 					<div className="max-w-xl mx-auto text-center">
 						<h2 className="text-xl font-bold mb-2">{cfg.midCtaHeading}</h2>
 						<p className="text-sm text-[#5b6472] mb-5">
-							No account needed. See your top issues in about 2 minutes.
+							No account needed. Report in about 5 minutes.
 						</p>
 						<Link
 							href="#scan"
 							className="inline-block bg-[#09111f] text-white font-bold px-8 py-3 hover:bg-[#1f2c44] transition-colors">
-							Start Free Audit →
+							Test My Site →
 						</Link>
 					</div>
 				</section>
@@ -203,7 +203,7 @@ export function PlatformPage({ config: cfg }: { config: PlatformConfig }) {
 					<div className="max-w-xl mx-auto">
 						<h2 className="text-2xl font-bold mb-3">{cfg.bottomCtaHeading}</h2>
 						<p className="text-[#aab3c8] mb-6">
-							Free scan, no signup. Full report from {formatPackagePrice('basic')}.
+							No signup. One-time payment from {formatPackagePrice('basic')}, report in about 5 minutes.
 						</p>
 						<Link
 							href="#scan"

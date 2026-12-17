@@ -44,7 +44,7 @@ export const POST = asyncHandler(async (req: Request) => {
 		throw new AppError(
 			403,
 			'not_paid',
-			'Only paid scans can be retried. Please start a new free scan.',
+			'Only paid scans can be retried.',
 		);
 	}
 

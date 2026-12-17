@@ -139,8 +139,8 @@ export default function VibeCodingBugsPost() {
             Every check above — plus about 26 more — is what{' '}
             <Link href="/" className="text-[#16a34a] font-semibold hover:underline">QAlaunch</Link>{' '}
             runs automatically. Paste your URL, and a real cloud browser opens your live site on desktop
-            and mobile, runs the full checklist plus an AI visual review, and gives you your top issues
-            in about 2 minutes. Free, no signup.
+            and mobile, runs the full checklist plus an AI visual review, and sends you a report
+            in about 5 minutes. No signup.
           </p>
           <p className="text-sm text-[#3b4253]">
             Building with a specific platform? See the dedicated guides:{' '}

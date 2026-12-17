@@ -312,8 +312,8 @@ export default function ContactFormNotWorkingPost() {
             <Link href="/" className="text-[#16a34a] font-semibold hover:underline">QAlaunch</Link>{' '}
             opens your live site in a real cloud browser as an anonymous visitor — the stranger
             test, automated — and checks your forms, buttons, links, and mobile rendering along
-            with 30+ other things owners can&apos;t see from the inside. Free scan, about two
-            minutes, no signup.
+            with 30+ other things owners can&apos;t see from the inside. No signup, and the report
+            is ready in about five minutes.
           </p>
           <p className="text-sm text-[#3b4253]">
             More from the audit trenches:{' '}

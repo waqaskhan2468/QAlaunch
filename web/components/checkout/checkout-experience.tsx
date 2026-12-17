@@ -95,6 +95,9 @@ export function CheckoutExperience() {
   const prefilledUrl = searchParams.get("url") ?? ""
   // The free scan this purchase unlocks (set by every CTA on the result page).
   const fromScanId = searchParams.get("from") ?? ""
+  // Set by the plan picker when it has already told the visitor that only
+  // public pages are tested, so the checkout does not ask the same question.
+  const preAcknowledged = searchParams.get("ack") === "1"
 
   const plan = useMemo(() => planForCheckoutPackage(rawPkg), [rawPkg])
 
@@ -419,7 +422,7 @@ export function CheckoutExperience() {
             className="contents"
             onSubmit={(e) => {
               e.preventDefault()
-              void handlePay()
+              void handlePay(preAcknowledged && url.trim() === prefilledUrl)
             }}
           >
             <label className="mt-8 block">

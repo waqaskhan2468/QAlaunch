@@ -29,10 +29,33 @@ sequenceDiagram
   Inngest->>DB: scan status = done
 ```
 
+## Before a scan exists: check, then plans
+
+Since 2026-12-17 nothing on the site starts a free scan. Every URL box (homepage
+hero, `ScanBox` on tool / fix / platform / compare pages, the retry on a failed
+result) goes through `useSitePaywall` in `components/paywall/site-paywall.tsx`:
+
+1. `POST /api/scan/check` — normalise, refuse private and blocklisted hosts,
+   then `validateScanTarget` (one plain fetch: reachable, not an editor link,
+   web-app detection). No browser, no AI, no scan row.
+2. Plan picker dialog, with the checked URL carried into
+   `/checkout?package=…&url=…` (`&ack=1` when the web-app notice was shown).
+3. Checkout → `POST /api/scan/start` with a paid package → Paddle → webhook
+   starts the Inngest run below.
+
+`/api/scan/start` refuses `package: "free"` with 403 `free_scan_disabled` unless
+`FREE_SCAN_ENABLED=true` (`lib/scan/free-scan-flag.ts`). The free pipeline and
+finished free results are untouched, so the switch is reversible.
+
+Pre-scan events (`site_checked`, `plan_clicked`) go to `paywall_events`
+(`supabase/paywall_events.sql`), because `funnel_events` needs a scan id.
+
 ## Directory map (`web/`)
 
 | Path | Role |
 |------|------|
+| `app/api/scan/check` | Pre-payment check: is this URL testable (no scan row, no cost) |
+| `components/paywall/` | `useSitePaywall` hook + plan picker dialog |
 | `app/api/scan/start` | Validate URL, enqueue Inngest job |
 | `lib/inngest/functions/run-scan.ts` | Orchestrates Inngest steps |
 | `lib/scan/steps/` | Thin step handlers (DB, env checks, errors) |
@@ -62,7 +85,7 @@ Steps run in `lib/inngest/functions/run-scan.ts`:
 13. **generate-pdf** + **send-email** — paid packages only
 14. **mark-done** — final status
 
-Free scans skip PDF and email.
+Free scans skip PDF and email. (Free scans can no longer be started; see above.)
 
 ## External services
 

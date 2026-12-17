@@ -27,7 +27,7 @@ import { ImageResponse } from "next/og"
 export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
 export const alt =
-  "QAlaunch — find what's broken on your website in 120 seconds."
+  "QAlaunch — find what's broken on your website, tested in a real browser."
 
 const BRAND_BLUE = "#1847A8"
 const BRAND_NAVY = "#09111F"
@@ -135,7 +135,7 @@ export function renderBrandOgImage() {
               color: MUTED,
             }}
           >
-            Free scan · no signup · 2 minutes
+            Real-browser test · no signup · report in 5 minutes
           </div>
 
           {/* Domain, kept inside the safe zone rather than pinned to a corner. */}

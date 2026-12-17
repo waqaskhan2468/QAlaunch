@@ -10,19 +10,19 @@ const steps = [
     n: 1,
     title: "Enter Your Website URL",
     description:
-      'Paste your URL above and click "Audit My Website Free". No account. No credit card. No setup. Just your URL and one click.',
+      'Paste your URL above and click "Test My Website". We check the site loads and can be tested before you are asked for anything. No account, no setup.',
   },
   {
     n: 2,
-    title: "Get Your Free Preview",
+    title: "Choose How Much to Test",
     description:
-      "In about 2 minutes, we show 3 of the issues found on your homepage — including the most serious — completely free, with severity, impact and what's at stake.",
+      `Pick your homepage, up to 5 pages or up to 10. One-time payment from ${formatPackagePrice('basic')}, no subscription. Testing starts the moment payment completes.`,
   },
   {
     n: 3,
-    title: "Unlock Your Full Report",
+    title: "Get Your Report",
     description:
-      `Choose a plan based on how many pages to test. Get every issue with where it is, how to fix it, and screenshot evidence wherever the scanner could pinpoint it — as a PDF and a web link. From just ${formatPackagePrice('basic')}.`,
+      `In about 5 minutes you get every issue with where it is, how to fix it, and screenshot evidence wherever the scanner could pinpoint it — as a PDF and a web link. Full refund if it can't be delivered.`,
   },
 ]
 

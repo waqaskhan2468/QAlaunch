@@ -10,11 +10,11 @@ import { faqPageSchema, jsonLd } from "@/lib/seo/structured-data"
 
 export const metadata: Metadata = {
   alternates: { canonical: '/for-bolt' },
-title: 'Bolt.new App Testing — Find Bugs in 2 Minutes',
-  description: 'Free QA audit for Bolt.new sites. A real browser finds mobile layout breaks, broken buttons, invisible CTAs, and Safari bugs — in 2 minutes, no signup.',
+title: 'Bolt.new App Testing — Real-Browser Bug Test',
+  description: 'QA audit for Bolt.new sites. A real browser finds mobile layout breaks, broken buttons, invisible CTAs, and Safari bugs. No signup, report in about 5 minutes.',
   openGraph: {
     title: 'Test Your Bolt.new Website — Find Bugs Before Launch',
-    description: 'Free automated QA audit for sites built with Bolt.new. Mobile bugs, broken links, usability issues found in 2 minutes.',
+    description: 'Automated real-browser QA audit for sites built with Bolt.new. Mobile bugs, broken links and usability issues.',
     url: 'https://getqalaunch.com/for-bolt',
   },
 }
@@ -28,7 +28,7 @@ const structuredData = {
   operatingSystem: 'Web',
   url: 'https://getqalaunch.com/for-bolt',
   description:
-    'Free automated QA audit for websites built with Bolt.new. Find mobile layout bugs, broken buttons, invisible CTAs, and usability issues in 2 minutes. No signup.',
+    'Automated real-browser QA audit for websites built with Bolt.new. Find mobile layout bugs, broken buttons, invisible CTAs, and usability issues. No signup, report in about 5 minutes.',
   offers: {
     '@type': 'AggregateOffer',
     priceCurrency: 'USD',
@@ -86,8 +86,8 @@ const FAQS = [
     a: 'Bolt\'s preview runs inside its own browser environment. QAlaunch opens your live, deployed site in a real cloud browser and tests it the way actual visitors experience it — on real device widths, with real browser rendering, outside the IDE. That\'s where most bugs hide.',
   },
   {
-    q: 'How long does the free audit take?',
-    a: 'About 2 minutes for your homepage. No account or signup needed to see your top issues.',
+    q: 'How long does the audit take?',
+    a: 'The report is usually ready within 5 minutes of payment and arrives by email as a PDF. No account or signup needed.',
   },
   {
     q: 'What does the paid report include?',
@@ -130,7 +130,7 @@ export default function ForBoltPage() {
             at your desk fall apart at 375px. QAlaunch catches these before your users do.
           </p>
           <div id="scan" className="scroll-mt-24 max-w-2xl">
-            <ScanBox tone="dark" heading='Test your Bolt site free' />
+            <ScanBox tone="dark" heading='Test your Bolt site' />
           </div>
         </div>
       </section>
@@ -169,7 +169,7 @@ export default function ForBoltPage() {
             {[
               { n: '1', t: 'Paste your deployed URL', d: 'The live URL where your Bolt site is hosted — stackblitz.io, your own domain, wherever it\'s deployed.' },
               { n: '2', t: 'Real browser audit', d: 'A real cloud browser opens your site, takes desktop + mobile screenshots, and runs 35+ automated checks.' },
-              { n: '3', t: 'Plain-English report', d: `Top issues shown free. Full report with every page, delivered as PDF, from ${formatPackagePrice('basic')} one-time.` },
+              { n: '3', t: 'Plain-English report', d: `Every issue with where it is, why it matters and how to fix it, delivered as PDF, from ${formatPackagePrice('basic')} one-time.` },
             ].map((s) => (
               <div key={s.n} className="flex gap-4">
                 <div className="text-4xl font-extrabold text-[#22c55e] leading-none">{s.n}</div>
@@ -185,10 +185,10 @@ export default function ForBoltPage() {
 
       <section className="py-12 px-6 bg-[#eef6f0] border-y border-[#d1e9d9]">
         <div className="max-w-xl mx-auto text-center">
-          <h2 className="text-xl font-bold mb-2">Try it free on your Bolt.new site</h2>
-          <p className="text-sm text-[#5b6472] mb-5">No account needed. See your top issues in about 2 minutes.</p>
+          <h2 className="text-xl font-bold mb-2">Test your Bolt.new site in a real browser</h2>
+          <p className="text-sm text-[#5b6472] mb-5">No account needed. Report in about 5 minutes.</p>
           <Link href="#scan" className="inline-block bg-[#09111f] text-white font-bold px-8 py-3 hover:bg-[#1f2c44] transition-colors">
-            Start Free Audit →
+            Test My Site →
           </Link>
         </div>
       </section>
@@ -210,9 +210,9 @@ export default function ForBoltPage() {
       <section className="bg-[#09111f] text-white py-16 px-6 text-center">
         <div className="max-w-xl mx-auto">
           <h2 className="text-2xl font-bold mb-3">Find what&apos;s broken before your users do</h2>
-          <p className="text-[#aab3c8] mb-6">Free scan, no signup. Full report from {formatPackagePrice('basic')}.</p>
+          <p className="text-[#aab3c8] mb-6">No signup. One-time payment from {formatPackagePrice('basic')}, report in about 5 minutes.</p>
           <Link href="#scan" className="inline-block bg-[#22c55e] text-[#06140d] font-bold px-8 py-3 hover:bg-[#16a34a] transition-colors">
-            Audit My Bolt Website Free →
+            Test My Bolt Website →
           </Link>
         </div>
       </section>

@@ -10,11 +10,11 @@ import { faqPageSchema, jsonLd } from "@/lib/seo/structured-data"
 
 export const metadata: Metadata = {
   alternates: { canonical: '/for-wordpress' },
-title: 'WordPress Site Checker — Find Bugs in 2 Minutes',
-  description: 'Free WordPress site checker. A real browser finds broken links, mobile layout problems, and plugin conflicts visitors can see — in 2 minutes, no plugin needed.',
+title: 'WordPress Site Checker — Real-Browser Bug Test',
+  description: 'WordPress site checker. A real browser finds broken links, mobile layout problems, and plugin conflicts visitors can see. No plugin needed, report in about 5 minutes.',
   openGraph: {
     title: 'Check Your WordPress Site for Bugs & Issues',
-    description: 'Free automated audit for WordPress sites. Broken links, mobile issues, and usability problems found in 2 minutes.',
+    description: 'Automated real-browser audit for WordPress sites. Broken links, mobile issues, and usability problems, reported in about 5 minutes.',
     url: 'https://getqalaunch.com/for-wordpress',
   },
 }
@@ -28,7 +28,7 @@ const structuredData = {
   operatingSystem: 'Web',
   url: 'https://getqalaunch.com/for-wordpress',
   description:
-    'Free automated audit for WordPress websites. Find broken links, mobile layout problems, plugin conflicts visible to visitors, and usability issues — in 2 minutes, no signup.',
+    'Automated real-browser audit for WordPress websites. Find broken links, mobile layout problems, plugin conflicts visible to visitors, and usability issues. No signup, report in about 5 minutes.',
   offers: {
     '@type': 'AggregateOffer',
     priceCurrency: 'USD',
@@ -95,7 +95,7 @@ const FAQS = [
   },
   {
     q: 'What does it cost?',
-    a: `The free scan shows your top issues with no signup. Full reports are one-time purchases from ${formatPackagePrice('basic')} (your homepage) to ${formatPackagePrice('premium')} (up to 10 pages). No subscription.`,
+    a: `Reports are one-time purchases: ${formatPackagePrice('basic')} for your homepage, ${formatPackagePrice('standard')} for up to 5 pages, ${formatPackagePrice('premium')} for up to 10 pages. No subscription, and a full refund if the report can't be delivered.`,
   },
 ]
 
@@ -130,7 +130,7 @@ export default function ForWordPressPage() {
             automated checks plus AI visual review, and hands you every issue in plain English.
           </p>
           <div id="scan" className="scroll-mt-24 max-w-2xl">
-            <ScanBox tone="dark" heading='Test your WordPress site free' />
+            <ScanBox tone="dark" heading='Test your WordPress site' />
           </div>
         </div>
       </section>
@@ -169,7 +169,7 @@ export default function ForWordPressPage() {
             {[
               { n: '1', t: 'Paste your site URL', d: 'No plugin, no login, no admin access. Just the public URL of any page.' },
               { n: '2', t: 'Real browser audit', d: 'Desktop and mobile screenshots, 35+ automated checks, AI-powered visual review of what visitors actually see.' },
-              { n: '3', t: 'Plain-English report', d: `Top issues free in ~2 minutes. Full multi-page report as PDF from ${formatPackagePrice('basic')}, one-time.` },
+              { n: '3', t: 'Plain-English report', d: `Every issue with where it is, why it matters and how to fix it. PDF by email in about 5 minutes, from ${formatPackagePrice('basic')}, one-time.` },
             ].map((s) => (
               <div key={s.n} className="flex gap-4">
                 <div className="text-4xl font-extrabold text-[#22c55e] leading-none">{s.n}</div>
@@ -194,10 +194,10 @@ export default function ForWordPressPage() {
 
       <section className="py-12 px-6 bg-[#eef6f0] border-y border-[#d1e9d9]">
         <div className="max-w-xl mx-auto text-center">
-          <h2 className="text-xl font-bold mb-2">Run a free check on your WordPress site</h2>
-          <p className="text-sm text-[#5b6472] mb-5">No plugin. No signup. Top issues in about 2 minutes.</p>
+          <h2 className="text-xl font-bold mb-2">Test your WordPress site in a real browser</h2>
+          <p className="text-sm text-[#5b6472] mb-5">No plugin. No signup. Report in about 5 minutes.</p>
           <Link href="#scan" className="inline-block bg-[#09111f] text-white font-bold px-8 py-3 hover:bg-[#1f2c44] transition-colors">
-            Start Free Audit →
+            Test My Site →
           </Link>
         </div>
       </section>
@@ -219,9 +219,9 @@ export default function ForWordPressPage() {
       <section className="bg-[#09111f] text-white py-16 px-6 text-center">
         <div className="max-w-xl mx-auto">
           <h2 className="text-2xl font-bold mb-3">See your site the way visitors do</h2>
-          <p className="text-[#aab3c8] mb-6">Free scan, no signup. Full report from {formatPackagePrice('basic')}.</p>
+          <p className="text-[#aab3c8] mb-6">No signup. One-time payment from {formatPackagePrice('basic')}, report in about 5 minutes.</p>
           <Link href="#scan" className="inline-block bg-[#22c55e] text-[#06140d] font-bold px-8 py-3 hover:bg-[#16a34a] transition-colors">
-            Audit My WordPress Site Free →
+            Test My WordPress Site →
           </Link>
         </div>
       </section>

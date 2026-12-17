@@ -76,7 +76,7 @@ export const LIGHTHOUSE: CompareConfig = {
 		{ capability: 'Clicks buttons and links to see if they work', them: 'No', us: 'Yes' },
 		{ capability: 'Checks a form responds and validates', them: 'No', us: 'Yes' },
 		{ capability: 'Output written for a non-developer', them: 'No — technical audit list', us: 'Yes — plain English' },
-		{ capability: 'Price', them: 'Free, unlimited', us: `Free preview · full report from ${formatPackagePrice('basic')}` },
+		{ capability: 'Price', them: 'Free, unlimited', us: `One-time, from ${formatPackagePrice('basic')}` },
 	],
 	themBetterHeading: 'When Lighthouse is the better tool',
 	themBetter: [
@@ -149,7 +149,7 @@ export const FREELANCER: CompareConfig = {
 	tableHeading: 'Honest side by side',
 	rows: [
 		{ capability: 'Typical cost', them: 'From ~$25–75/hr, or a few hundred per audit', us: `${formatPackagePrice('basic')}–${PACKAGE_PRICE_USD.premium}, one-time` },
-		{ capability: 'Turnaround', them: 'Days', us: 'About 2 minutes' },
+		{ capability: 'Turnaround', them: 'Days', us: 'About 5 minutes' },
 		{ capability: 'Tests pages behind a login', them: 'Yes', us: 'No — public pages only' },
 		{ capability: 'Completes a real purchase or payment', them: 'Yes', us: 'No' },
 		{ capability: 'Judges your specific business logic', them: 'Yes', us: 'No' },
@@ -244,7 +244,7 @@ export const BROWSERSTACK: CompareConfig = {
 	usBetter: [
 		'You do not know what you are looking for. Access to a hundred browsers is worth nothing if you cannot tell that a layout is subtly wrong in any of them.',
 		'You did not write the site — an AI builder, a theme or an agency did — and you need findings, not tooling.',
-		'You want one answer in two minutes, not an environment to configure and a suite to maintain.',
+		'You want one answer in a few minutes, not an environment to configure and a suite to maintain.',
 		'A monthly subscription is not proportionate to a site you check occasionally rather than continuously.',
 	],
 	togetherHeading: 'If you are choosing between them',
@@ -265,7 +265,7 @@ export const BROWSERSTACK: CompareConfig = {
 		},
 		{
 			q: 'Which is cheaper?',
-			a: `They price for different things. BrowserStack is a monthly subscription for ongoing access; QAlaunch is a one-time charge per report, starting at ${formatPackagePrice('basic')}, with a free preview. If you audit a site occasionally, the one-time model costs less. If you test continuously across many devices, a subscription is the model that fits.`,
+			a: `They price for different things. BrowserStack is a monthly subscription for ongoing access; QAlaunch is a one-time charge per report, starting at ${formatPackagePrice('basic')}. If you audit a site occasionally, the one-time model costs less. If you test continuously across many devices, a subscription is the model that fits.`,
 		},
 	],
 	related: [

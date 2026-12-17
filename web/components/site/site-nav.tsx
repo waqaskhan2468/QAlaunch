@@ -87,7 +87,7 @@ export function SiteNav() {
               "hover:bg-accent-emerald hover:shadow-md hover:shadow-accent-bright/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright/40",
             )}
           >
-            Free audit
+            Test my site
             <span
               aria-hidden="true"
               className="-mr-0.5 transition-transform group-hover:translate-x-0.5"
@@ -135,7 +135,7 @@ export function SiteNav() {
               onClick={handleResultClick}
               className="qa-press mt-2 inline-flex h-12 items-center justify-center gap-2 rounded-none bg-accent-bright px-5 text-sm font-bold text-white shadow-glow-accent hover:bg-accent-emerald focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent-bright/35"
             >
-              Audit My Website Free
+              Test My Website
               <span aria-hidden="true">→</span>
             </button>
           </div>

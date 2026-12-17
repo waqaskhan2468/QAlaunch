@@ -68,12 +68,12 @@ export default function ComparePage() {
 					<div className="max-w-xl mx-auto">
 						<h2 className="text-2xl font-bold mb-3">Or just try it on your site</h2>
 						<p className="text-[#aab3c8] mb-6">
-							Two minutes, no signup, and you will see for yourself what it catches.
+							No signup. Enter your address, pick how much to test, and see for yourself what it catches.
 						</p>
 						<Link
 							href="/#audit-input"
 							className="inline-block bg-[#22c55e] text-[#06140d] font-bold px-8 py-3 hover:bg-[#16a34a] transition-colors">
-							Audit My Website Free →
+							Test My Website →
 						</Link>
 					</div>
 				</section>
