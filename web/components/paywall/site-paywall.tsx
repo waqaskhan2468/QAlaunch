@@ -174,16 +174,23 @@ export function PlanPickerDialog({
 				aria-modal='true'
 				aria-labelledby='plan-picker-title'
 				tabIndex={-1}
-				className='relative max-h-[94vh] w-full max-w-3xl overflow-y-auto bg-white text-left shadow-2xl outline-none sm:max-h-[90vh]'>
+				// max-h-full, NOT a vh value. On a phone `vh` is measured with the
+				// browser's bars hidden, so 94vh is taller than what is actually
+				// visible while they show. The sheet is bottom-anchored, so the extra
+				// went off the top: the heading sat behind the address bar and could
+				// not be scrolled back. 100% of the fixed overlay is the visible area.
+				className='relative flex max-h-full w-full max-w-3xl flex-col bg-white text-left shadow-2xl outline-none'>
+				{/* Outside the scrolling area, so it is always reachable. */}
 				<button
 					type='button'
 					onClick={onClose}
 					aria-label='Close'
-					className='absolute right-3 top-3 z-10 inline-flex size-9 items-center justify-center text-muted-ink hover:bg-surface-soft hover:text-ink'>
+					className='absolute right-3 top-3 z-10 inline-flex size-9 items-center justify-center bg-surface-soft/90 text-muted-ink hover:bg-white hover:text-ink'>
 					<X className='size-5' aria-hidden='true' />
 				</button>
 
-				<div className='border-b border-border-soft bg-surface-soft px-5 py-5 pr-14 sm:px-7'>
+				<div className='min-h-0 flex-1 overflow-y-auto overscroll-contain'>
+				<div className='border-b border-border-soft bg-surface-soft px-5 py-4 pr-14 sm:px-7 sm:py-5'>
 					<p className='flex items-center gap-2 text-[13px] font-bold text-accent-emerald'>
 						<CircleCheck className='size-4 shrink-0' aria-hidden='true' />
 						<span>
@@ -195,7 +202,7 @@ export function PlanPickerDialog({
 						className='font-heading mt-2 text-[22px] font-black leading-tight tracking-[-0.02em] text-ink sm:text-[26px]'>
 						Choose how much of your site to test
 					</h2>
-					<p className='mt-2 text-[14.5px] leading-relaxed text-body'>
+					<p className='mt-2 text-[13.5px] leading-relaxed text-body sm:text-[14.5px]'>
 						This is not an SEO score or a scan of your code. We open your site in a real
 						Chrome browser, at desktop and phone screen sizes, and use it the way a
 						visitor would. An AI review designed by a senior QA engineer then turns what
@@ -299,6 +306,7 @@ export function PlanPickerDialog({
 							</Link>
 						</div>
 					</div>
+				</div>
 				</div>
 			</div>
 		</div>,
