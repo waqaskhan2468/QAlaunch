@@ -5,9 +5,10 @@ import { getServiceSupabase } from '@/lib/db/supabase';
  * live in funnel_events.
  */
 export type PaywallEvent = {
-	eventType: 'site_checked' | 'plan_clicked';
+	/** `tool_used`: one of the free checkers ran; `outcome` carries which one. */
+	eventType: 'site_checked' | 'plan_clicked' | 'tool_used';
 	url: string;
-	outcome?: 'ok' | 'web_app' | 'unreachable' | 'editor_url';
+	outcome?: string;
 	package?: 'basic' | 'standard' | 'premium';
 	utmSource?: string | null;
 	referrerHost?: string | null;
@@ -28,7 +29,7 @@ export async function logPaywallEvent(event: PaywallEvent): Promise<void> {
 		const insert = supabase.from('paywall_events').insert({
 			event_type: event.eventType,
 			url: event.url.slice(0, 2048),
-			outcome: event.outcome ?? null,
+			outcome: event.outcome?.slice(0, 60) ?? null,
 			package: event.package ?? null,
 			utm_source: event.utmSource?.slice(0, 120) ?? null,
 			referrer_host: event.referrerHost?.slice(0, 255) ?? null,

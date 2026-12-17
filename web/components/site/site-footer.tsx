@@ -7,6 +7,11 @@ const productLinks = [
   { href: "/compare", label: "Compare" },
   { href: "/sample-report", label: "Sample Report" },
   { href: "/tools", label: "Testing Tools" },
+  { href: "/website-launch-checker", label: "Launch Checker" },
+  { href: "/ai-app-checker", label: "AI-Built App Checker" },
+  { href: "/google-index-checker", label: "Google Index Checker" },
+  { href: "/ai-crawler-checker", label: "AI Crawler Checker" },
+  { href: "/website-qa-checklist", label: "QA Checklist" },
   { href: "/fix", label: "Fix Guides" },
 ]
 

@@ -5,6 +5,7 @@ import { faqPageSchema, jsonLd } from '@/lib/seo/structured-data'
 import { SiteNav } from '@/components/site/site-nav'
 import { SiteFooter } from '@/components/site/site-footer'
 import { ScanBox } from '@/components/seo/scan-box'
+import { BuilderAuditBlock } from '@/components/platform/builder-audit-block'
 import type { PlatformConfig } from '@/lib/platform/platforms'
 import { PACKAGE_PRICE_USD, formatPackagePrice } from '@/components/pricing/pricing-plans'
 
@@ -119,6 +120,8 @@ export function PlatformPage({ config: cfg }: { config: PlatformConfig }) {
 						</div>
 					</div>
 				</section>
+
+				<BuilderAuditBlock name={cfg.name} />
 
 				{/* How it works */}
 				<section className="py-16 px-6">

@@ -154,6 +154,38 @@ export default function sitemap(): MetadataRoute.Sitemap {
 			changeFrequency: 'weekly',
 			priority: 0.9,
 		},
+		// Free checkers built on lib/site-check (17 Dec 2026). Each does something
+		// on the visitor's own address, which an AI answer box cannot hand over.
+		{
+			url: `${baseUrl}/website-launch-checker`,
+			lastModified: new Date('2026-12-17'),
+			changeFrequency: 'weekly' as const,
+			priority: 0.9,
+		},
+		{
+			url: `${baseUrl}/ai-app-checker`,
+			lastModified: new Date('2026-12-17'),
+			changeFrequency: 'weekly' as const,
+			priority: 0.9,
+		},
+		{
+			url: `${baseUrl}/google-index-checker`,
+			lastModified: new Date('2026-12-17'),
+			changeFrequency: 'weekly' as const,
+			priority: 0.9,
+		},
+		{
+			url: `${baseUrl}/ai-crawler-checker`,
+			lastModified: new Date('2026-12-17'),
+			changeFrequency: 'weekly' as const,
+			priority: 0.9,
+		},
+		{
+			url: `${baseUrl}/website-qa-checklist`,
+			lastModified: new Date('2026-12-17'),
+			changeFrequency: 'weekly' as const,
+			priority: 0.9,
+		},
 		{
 			url: `${baseUrl}/wordpress-checker`,
 			lastModified: new Date('2026-10-28'),

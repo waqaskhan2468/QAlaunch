@@ -55,9 +55,9 @@ export const BASE44: PlatformConfig = {
 	slug: 'for-base44',
 	name: 'Base44',
 	eyebrow: 'FOR BASE44 BUILDERS',
-	title: 'Base44 App Testing — Real-Browser Bug Test',
+	title: `Base44 App Testing & Audit, From ${formatPackagePrice('basic')}`,
 	description:
-		'QA audit for Base44 apps. A real browser opens your published app and finds broken sign-up, mobile breaks, and dead buttons. No signup, report in about 5 minutes.',
+		`Base44 app audit from ${formatPackagePrice('basic')}. A real browser opens your published app and finds broken sign-up, mobile breaks and dead buttons. Report with fixes in 5 minutes.`,
 	ogTitle: 'Test Your Base44 App — Find Bugs Before Your Users Do',
 	ogDescription:
 		'The Base44 editor shows you a logged-in, desktop view. QAlaunch checks your published app the way a stranger on a phone sees it.',
@@ -137,9 +137,9 @@ export const REPLIT: PlatformConfig = {
 	slug: 'for-replit',
 	name: 'Replit',
 	eyebrow: 'FOR REPLIT BUILDERS',
-	title: 'Replit App Testing — Real-Browser Bug Test',
+	title: `Replit App Testing & Audit, From ${formatPackagePrice('basic')}`,
 	description:
-		'QA audit for Replit apps. A real browser opens your deployed app and finds broken pages, mobile breaks, and dead buttons. No signup, report in about 5 minutes.',
+		`Replit app audit from ${formatPackagePrice('basic')}. A real browser opens your deployed app and finds broken pages, mobile breaks and dead buttons. Report with fixes in 5 minutes.`,
 	ogTitle: 'Test Your Replit App — Find Bugs Before Your Users Do',
 	ogDescription:
 		'"Works in the editor, fails in production" is the most common Replit bug. QAlaunch checks your deployed app the way a real visitor gets it.',
@@ -219,9 +219,9 @@ export const V0: PlatformConfig = {
 	slug: 'for-v0',
 	name: 'v0',
 	eyebrow: 'FOR v0 BUILDERS',
-	title: 'v0 App Testing — Real-Browser Bug Test',
+	title: `v0 App Testing & Audit, From ${formatPackagePrice('basic')}`,
 	description:
-		'QA audit for v0 apps. A real browser opens your deployed site and finds broken layouts, mobile breaks, and dead buttons. No signup, report in about 5 minutes.',
+		`v0 app audit from ${formatPackagePrice('basic')}. A real browser opens your deployed site and finds broken layouts, mobile breaks and dead buttons. Report with fixes in 5 minutes.`,
 	ogTitle: 'Test Your v0 App — Find Bugs Before Your Users Do',
 	ogDescription:
 		'Perfect in the v0 preview, broken in production is the most reported v0 problem. QAlaunch checks the deployed site as a real visitor.',
@@ -303,7 +303,7 @@ export const CLAUDE: PlatformConfig = {
 	eyebrow: 'FOR SITES BUILT WITH CLAUDE',
 	title: 'Test a Website Built With Claude — Real-Browser QA',
 	description:
-		'QA audit for sites built with Claude. A real browser finds broken links, mobile layout breaks, and forms that fail. No signup, report in about 5 minutes.',
+		`Audit for sites built with Claude, from ${formatPackagePrice('basic')}. A real browser finds broken links, mobile layout breaks and forms that fail. Report with fixes in 5 minutes.`,
 	ogTitle: 'Test a Website You Built With Claude',
 	ogDescription:
 		'Claude writes the code; nobody checks the result in a real browser on a real phone. QAlaunch does, and reports back in about five minutes.',

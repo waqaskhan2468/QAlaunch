@@ -5,13 +5,14 @@ import Link from 'next/link'
 import { SiteNav } from '@/components/site/site-nav'
 import { SiteFooter } from '@/components/site/site-footer'
 import { ScanBox } from '@/components/seo/scan-box'
+import { BuilderAuditBlock } from '@/components/platform/builder-audit-block'
 import { PACKAGE_PRICE_USD, formatPackagePrice } from '@/components/pricing/pricing-plans'
 import { faqPageSchema, jsonLd } from "@/lib/seo/structured-data"
 
 export const metadata: Metadata = {
   alternates: { canonical: '/for-bolt' },
-title: 'Bolt.new App Testing — Real-Browser Bug Test',
-  description: 'QA audit for Bolt.new sites. A real browser finds mobile layout breaks, broken buttons, invisible CTAs, and Safari bugs. No signup, report in about 5 minutes.',
+title: `Bolt.new App Testing & Site Audit, From ${formatPackagePrice('basic')}`,
+  description: `Bolt.new site audit from ${formatPackagePrice('basic')}. A real browser tests your published app for mobile layout breaks, dead buttons and Safari bugs. Report with fixes in 5 minutes.`,
   openGraph: {
     title: 'Test Your Bolt.new Website — Find Bugs Before Launch',
     description: 'Automated real-browser QA audit for sites built with Bolt.new. Mobile bugs, broken links and usability issues.',
@@ -161,6 +162,8 @@ export default function ForBoltPage() {
           </div>
         </div>
       </section>
+
+      <BuilderAuditBlock name='Bolt' />
 
       <section className="py-16 px-6">
         <div className="max-w-3xl mx-auto">

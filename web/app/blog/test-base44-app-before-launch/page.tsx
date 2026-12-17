@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { SiteNav } from '@/components/site/site-nav'
 import { SiteFooter } from '@/components/site/site-footer'
 import { articleSchema } from "@/lib/seo/structured-data"
+import { formatPackagePrice } from '@/components/pricing/pricing-plans'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/blog/test-base44-app-before-launch' },
@@ -24,7 +25,7 @@ const structuredData = articleSchema({
   description: 'The bugs we find most often in Base44 apps, why the editor preview hides them, and the 25-minute pre-launch test that catches them before your users do.',
   url: 'https://getqalaunch.com/blog/test-base44-app-before-launch',
   datePublished: '2026-07-09',
-  dateModified: '2026-09-09',
+  dateModified: '2026-12-17',
 })
 
 const FAQS = [
@@ -94,6 +95,31 @@ export default function TestBase44AppPost() {
           real visitor hits something the owner has never seen. Here&apos;s what breaks, why you
           never saw it, and the 25-minute test that catches it first.
         </p>
+
+        {/* Readers arrive here from search at the moment they are about to
+            launch. Give them the three ways to get it done before the long
+            read, with the price, instead of only at the bottom. */}
+        <div className="border-2 border-[#09111f] p-5 mb-10">
+          <p className="font-bold text-[#09111f] mb-3">Rather have it checked for you?</p>
+          <ul className="text-sm text-[#3b4253] leading-relaxed space-y-2">
+            <li>
+              <strong className="text-[#09111f]">Free, 10 seconds:</strong>{' '}
+              <Link href="/ai-app-checker" className="text-[#16a34a] font-semibold hover:underline">run the AI-built app check</Link>{' '}
+              on your published address. It finds template defaults, exposed keys and pages that are empty without JavaScript.
+            </li>
+            <li>
+              <strong className="text-[#09111f]">From {formatPackagePrice('basic')}, about 5 minutes:</strong>{' '}
+              <Link href="/for-base44" className="text-[#16a34a] font-semibold hover:underline">a real-browser audit of your Base44 app</Link>{' '}
+              at desktop and phone size, with a fix for each issue.{' '}
+              <Link href="/sample-report" className="text-[#16a34a] font-semibold hover:underline">See a sample report</Link>.
+            </li>
+            <li>
+              <strong className="text-[#09111f]">Sign-up, payments and permissions:</strong>{' '}
+              a QA engineer tests the logged-in parts by hand.{' '}
+              <Link href="/qa-testing-cost" className="text-[#16a34a] font-semibold hover:underline">See what that costs</Link>.
+            </li>
+          </ul>
+        </div>
 
         <h2 className="text-2xl font-bold text-[#09111f] mb-4">
           Why your Base44 app works for you and breaks for everyone else
@@ -286,7 +312,7 @@ export default function TestBase44AppPost() {
             <Link href="/for-base44" className="text-[#16a34a] font-semibold hover:underline">QAlaunch for Base44</Link>{' '}
             and a real cloud browser opens your live app at desktop and phone widths, runs 35+
             automated checks plus an AI visual review, and sends you a report in about five
-            minutes. No signup — the fastest way to see what a stranger sees.
+            minutes. One-time payment from {formatPackagePrice('basic')}, no signup — the fastest way to see what a stranger sees.
           </p>
           <p className="text-sm text-[#3b4253]">
             Building with other AI tools too? See the guides for{' '}

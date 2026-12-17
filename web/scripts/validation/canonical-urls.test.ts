@@ -54,6 +54,11 @@ const DYNAMIC_PAGES = [
 
 const INDEXABLE_PAGES = [
 	'app/page.tsx',
+	'app/website-launch-checker/page.tsx',
+	'app/ai-app-checker/page.tsx',
+	'app/google-index-checker/page.tsx',
+	'app/ai-crawler-checker/page.tsx',
+	'app/website-qa-checklist/page.tsx',
 	'app/about/page.tsx',
 	'app/blog/page.tsx',
 	'app/blog/contact-form-not-working/page.tsx',
