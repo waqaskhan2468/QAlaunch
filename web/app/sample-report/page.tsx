@@ -117,13 +117,13 @@ export default async function SampleReportPage() {
 								The sample report is being refreshed
 							</h1>
 							<p className='mt-2 text-sm text-body'>
-								Run a free scan on your own site instead — it shows 3 of the issues found at
-								no cost, and the full report is {formatPackagePrice('basic')}.
+								You can still have your own site tested — a homepage report is{' '}
+								{formatPackagePrice('basic')}, one-time, and ready in about 5 minutes.
 							</p>
 							<Link
 								href='/#audit-input'
 								className='mt-5 inline-flex h-11 items-center justify-center rounded-xl bg-brand px-5 text-sm font-extrabold text-white hover:bg-brand-mid'>
-								Scan my website free
+								Test my website
 							</Link>
 						</div>
 					</section>

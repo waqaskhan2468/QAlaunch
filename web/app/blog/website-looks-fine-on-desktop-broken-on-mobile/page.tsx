@@ -50,7 +50,7 @@ const FAQS = [
   },
   {
     q: 'Can a tool check mobile responsiveness for me automatically?',
-    a: 'Yes — that’s exactly what QAlaunch does. It opens your live site in a real cloud browser at both desktop and phone widths, takes screenshots of what actually renders, and runs automated checks plus an AI visual review to flag overflow, unreadable text, broken layouts, and buttons that don’t work. The free scan takes about two minutes and doesn’t need a signup.',
+    a: 'Yes — that’s exactly what QAlaunch does. It opens your live site in a real cloud browser at both desktop and phone widths, takes screenshots of what actually renders, and runs automated checks plus an AI visual review to flag overflow, unreadable text, broken layouts, and buttons that don’t work. The report takes about five minutes and doesn’t need a signup.',
   },
 ]
 
@@ -319,7 +319,7 @@ export default function DesktopFineMobileBrokenPost() {
             automates — plus about 30 more checks. It opens your live site in a real cloud
             browser at desktop and phone widths, screenshots what actually renders, and flags
             overflow, invisible buttons, unreadable text, and broken layouts in plain English. The
-            free scan takes about two minutes, no signup.
+            report takes about five minutes, no signup.
           </p>
           <p className="text-sm text-[#3b4253] mb-4">
             Built with an AI tool? See the platform guides:{' '}

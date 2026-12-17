@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { Check, Lock } from 'lucide-react';
 
-import { captureAttribution } from '@/lib/analytics/attribution';
+import { useSitePaywall } from '@/components/paywall/site-paywall';
 import { cn } from '@/lib/utils';
 import { trackFunnelEvent } from '@/lib/analytics/funnel-client';
 import { plans } from '@/components/pricing/pricing-plans';
@@ -438,7 +438,6 @@ function AuditExperienceInner({
 		:	null,
 	);
 	const [statusFetchNote, setStatusFetchNote] = useState<string | null>(null);
-	const [isRetrying, setIsRetrying] = useState(false);
 	// Drives cosmetic rotation of the crawl sub-labels within the real phase.
 	const [rotateTick, setRotateTick] = useState(0);
 
@@ -641,61 +640,14 @@ function AuditExperienceInner({
 		return () => window.clearInterval(id);
 	}, [loadingStatus, analyzingStartedAt]);
 
+	// A failed free preview used to be retried as another free preview. Those
+	// are off now (lib/scan/free-scan-flag), so the way forward from here is
+	// the same as everywhere else: check the address, show the plans.
+	const paywall = useSitePaywall();
+	const isRetrying = paywall.isChecking;
 	const handleRetryScan = async () => {
-		if (!inputUrl || isRetrying) return;
-		const value =
-			inputUrl.startsWith('http://') || inputUrl.startsWith('https://') ?
-				inputUrl
-			:	`https://${inputUrl}`;
-
-		setIsRetrying(true);
-		setMessage(null);
-		try {
-			const res = await fetch('/api/scan/start', {
-				method: 'POST',
-				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({
-					url: value,
-					package: 'free',
-					attribution: captureAttribution(),
-				}),
-			});
-
-			const payload = (await res.json()) as
-				| { ok: true; scanId: string }
-				| { ok: false; code?: string; message?: string; existingScanId?: string | null };
-
-			if (
-				res.status === 409 &&
-				payload.ok === false &&
-				payload.code === 'free_preview_used'
-			) {
-				const existing = payload.existingScanId ?
-					`&scanId=${encodeURIComponent(payload.existingScanId)}`
-				:	'';
-				router.replace(
-					`/result?url=${encodeURIComponent(value)}&freePreviewUsed=1${existing}`,
-				);
-				return;
-			}
-
-			if (!res.ok || payload.ok !== true || !('scanId' in payload)) {
-				// Surface the validation gate reason (unreachable / login page) when present.
-				setMessage(
-					(payload.ok === false && payload.message) ||
-						'Could not restart your audit. Please try again.',
-				);
-				return;
-			}
-
-			router.replace(
-				`/result?url=${encodeURIComponent(value)}&scanId=${encodeURIComponent(payload.scanId)}`,
-			);
-		} catch {
-			setMessage('Could not restart your audit. Please try again.');
-		} finally {
-			setIsRetrying(false);
-		}
+		if (!inputUrl) return;
+		await paywall.start(inputUrl);
 	};
 
 	// ── Paid report ────────────────────────────────────────────────────────────
@@ -858,15 +810,21 @@ function AuditExperienceInner({
 						Audit could not complete
 					</h1>
 					<p className='mt-2 text-sm text-body'>
-						{message ?? 'Please retry your audit in a moment.'}
+						{message ?? 'This audit did not finish.'}
 					</p>
+					{paywall.error ?
+						<p role='alert' className='mt-2 text-sm font-semibold text-danger'>
+							{paywall.error}
+						</p>
+					:	null}
+					{paywall.dialog}
 					<div className='mt-5 flex flex-wrap justify-center gap-3'>
 						<button
 							type='button'
 							disabled={isRetrying || !inputUrl}
 							onClick={() => void handleRetryScan()}
 							className='inline-flex h-11 items-center justify-center rounded-xl bg-brand px-5 text-sm font-extrabold text-white hover:bg-brand-mid disabled:opacity-60'>
-							{isRetrying ? 'Starting…' : 'Retry audit'}
+							{isRetrying ? 'Checking…' : 'Test this site'}
 						</button>
 						<button
 							type='button'

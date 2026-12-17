@@ -326,7 +326,7 @@ export const GUIDES: FixGuide[] = [
 		scanFlags: [
 			`Internal links on the homepage that return 404 when the scan loads them directly, which is exactly how a refresh behaves.`,
 			`How the site answers a path that does not exist: the host's bare error page, or your own 404 screen.`,
-			`A free scan covers the homepage and its links; a paid report loads up to 10 pages directly, which catches deep routes too.`,
+			`The Homepage plan covers the homepage and its links; the larger plans load up to 10 pages directly, which catches deep routes too.`,
 		],
 		faqs: [
 			{

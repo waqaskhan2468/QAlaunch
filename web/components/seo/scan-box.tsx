@@ -1,21 +1,18 @@
 "use client"
 
 import { useState } from "react"
-import { useRouter } from "next/navigation"
 import { ArrowRight } from "lucide-react"
 
-import { captureAttribution } from "@/lib/analytics/attribution"
-import { isValidPublicWebsiteUrl } from "@/lib/validation/url"
 import { formatPackagePrice } from "@/components/pricing/pricing-plans"
+import { useSitePaywall } from "@/components/paywall/site-paywall"
 
 /**
- * Free-scan box for the /fix and /tools pages.
+ * Site-test box for the /fix, /tools, platform and compare pages.
  *
- * Starts the same free scan as the homepage hero (same endpoint, same
- * attribution capture, same free-preview-used handling) so a visitor who lands
- * on a guide can test their own site without first going to the homepage. The
- * hero is left as it is; this is a separate copy so the two can't break each
- * other.
+ * Same path as the homepage hero: the address is checked (free, one plain
+ * fetch) and the plan picker opens with it carried through. The scan itself
+ * starts after payment. See components/paywall/site-paywall.tsx for why the
+ * free preview scan this box used to start was switched off.
  */
 export function ScanBox({
 	heading = "Test your site for this now",
@@ -26,47 +23,14 @@ export function ScanBox({
 	note?: string
 	tone?: "light" | "dark"
 }) {
-	const router = useRouter()
 	const [url, setUrl] = useState("")
-	const [isStarting, setIsStarting] = useState(false)
-	const [error, setError] = useState<string | null>(null)
+	const paywall = useSitePaywall()
+	const isStarting = paywall.isChecking
+	const error = paywall.error
 
-	const submit = async (e: React.FormEvent) => {
+	const submit = (e: React.FormEvent) => {
 		e.preventDefault()
-		const raw = url.trim()
-		if (!raw || isStarting) return
-		if (!isValidPublicWebsiteUrl(raw)) {
-			setError("Please enter a valid public website URL.")
-			return
-		}
-		const value = raw.startsWith("http://") || raw.startsWith("https://") ? raw : `https://${raw}`
-
-		try {
-			setIsStarting(true)
-			setError(null)
-			const res = await fetch("/api/scan/start", {
-				method: "POST",
-				headers: { "Content-Type": "application/json" },
-				body: JSON.stringify({ url: value, package: "free", attribution: captureAttribution() }),
-			})
-			const payload = (await res.json()) as
-				| { ok: true; scanId: string }
-				| { ok: false; code?: string; message?: string }
-
-			if (res.status === 409 && payload.ok === false && payload.code === "free_preview_used") {
-				router.push(`/result?url=${encodeURIComponent(value)}&freePreviewUsed=1`)
-				return
-			}
-			if (payload.ok !== true || !payload.scanId) {
-				setError((payload.ok === false && payload.message) || "Could not start your free scan. Please try again.")
-				setIsStarting(false)
-				return
-			}
-			router.push(`/result?url=${encodeURIComponent(value)}&scanId=${encodeURIComponent(payload.scanId)}`)
-		} catch {
-			setError("Could not start your free scan. Please try again.")
-			setIsStarting(false)
-		}
+		void paywall.start(url)
 	}
 
 	const dark = tone === "dark"
@@ -95,7 +59,7 @@ export function ScanBox({
 					type="submit"
 					disabled={isStarting}
 					className="inline-flex items-center justify-center gap-2 bg-[#22c55e] text-[#06140d] font-bold px-5 py-3 text-sm hover:bg-[#16a34a] transition-colors disabled:opacity-60 whitespace-nowrap">
-					{isStarting ? "Starting…" : "Scan free"}
+					{isStarting ? "Checking…" : "Test my site"}
 					{!isStarting && <ArrowRight className="size-4" aria-hidden />}
 				</button>
 			</div>
@@ -106,8 +70,9 @@ export function ScanBox({
 			) : null}
 			<p className={`mt-3 text-xs ${dark ? "text-[#8a96ad]" : "text-[#5b6472]"}`}>
 				{note ??
-					`Opens your site in a real browser on desktop and phone. Free, about two minutes, no signup. Full report from ${formatPackagePrice("basic")}.`}
+					`Opens your site in a real browser at desktop and phone size. One-time payment from ${formatPackagePrice("basic")}, no signup, report in about 5 minutes.`}
 			</p>
+			{paywall.dialog}
 		</form>
 	)
 }

@@ -50,7 +50,7 @@ const FAQS = [
   },
   {
     q: 'Can QAlaunch test my Shopify store automatically?',
-    a: 'Yes — QAlaunch opens your live store in a real cloud browser at both desktop and mobile widths and checks your public pages (homepage, collections, product pages, cart) for layout breaks, broken buttons and links, and usability issues, the same way a real visitor would encounter them. It cannot complete an actual purchase, so the final payment page itself needs the manual check above. Free scan, about two minutes, no signup.',
+    a: 'Yes — QAlaunch opens your live store in a real cloud browser at both desktop and mobile widths and checks your public pages (homepage, collections, product pages, cart) for layout breaks, broken buttons and links, and usability issues, the same way a real visitor would encounter them. It cannot complete an actual purchase, so the final payment page itself needs the manual check above. No signup, and the report is ready in about five minutes.',
   },
 ]
 
@@ -274,8 +274,8 @@ export default function ShopifyMobileCheckoutBugsPost() {
             <Link href="/" className="text-[#16a34a] font-semibold hover:underline">QAlaunch</Link>{' '}
             opens your live store in a real cloud browser at desktop and mobile widths and checks
             your public pages for layout breaks, broken buttons and links, and usability issues —
-            the same way a real customer would encounter them. Free scan, about two minutes, no
-            signup.
+            the same way a real customer would encounter them. No signup, and the report is ready
+            in about five minutes.
           </p>
           <p className="text-sm text-[#3b4253]">
             More on Shopify-specific issues in our{' '}

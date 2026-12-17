@@ -2,18 +2,14 @@
 
 import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
-import { useRouter } from "next/navigation"
-import { ArrowRight, Check, Link2, Mail } from "lucide-react"
+import { ArrowRight, Check, Link2 } from "lucide-react"
 import { motion, useMotionValue, useSpring } from "motion/react"
 
-import { captureAttribution } from "@/lib/analytics/attribution"
 import { cn } from "@/lib/utils"
 import { fadeUp, stagger } from "@/components/motion/primitives"
-import { isValidPublicWebsiteUrl } from "@/lib/validation/url"
 import { Flag } from "@/components/home/flag"
-import { trackOpenAiEvent } from "@/lib/analytics/openai"
-import { trackRedditEvent } from "@/lib/analytics/reddit"
 import { formatPackagePrice } from "@/components/pricing/pricing-plans"
+import { useSitePaywall } from "@/components/paywall/site-paywall"
 
 /**
  * Hero split — marketing copy + URL capture on the left over navy, an audit
@@ -21,11 +17,10 @@ import { formatPackagePrice } from "@/components/pricing/pricing-plans"
  * angular flag runs down the diagonal seam between the two halves.
  */
 export function Hero() {
-  const router = useRouter()
   const [url, setUrl] = useState("")
-  const [email, setEmail] = useState("")
-  const [isStarting, setIsStarting] = useState(false)
-  const [startError, setStartError] = useState<string | null>(null)
+  // Submitting checks the address is testable and opens the plan picker. No
+  // scan starts here: that happens after payment (see site-paywall.tsx).
+  const paywall = useSitePaywall()
 
   useEffect(() => {
     if (window.location.hash !== "#audit-input") return
@@ -41,81 +36,17 @@ export function Hero() {
     return () => window.clearTimeout(timer)
   }, [])
 
-  const submit = async () => {
-    const raw = url.trim()
-    if (!raw || isStarting) return
-    if (!isValidPublicWebsiteUrl(raw)) {
-      setStartError("Please enter a valid public website URL.")
-      return
-    }
+  // Links from the PHP and WordPress checkers arrive as /?url=…, carrying the
+  // address the visitor already typed there. Read after mount (not during
+  // render) so the server and client markup match.
+  useEffect(() => {
+    const carried = new URLSearchParams(window.location.search).get("url")
+    if (!carried) return
+    const timer = window.setTimeout(() => setUrl((current) => current || carried.slice(0, 2048)), 0)
+    return () => window.clearTimeout(timer)
+  }, [])
 
-    const value =
-      raw.startsWith("http://") || raw.startsWith("https://")
-        ? raw
-        : `https://${raw}`
-
-    // NOTE: once we enter a redirecting path, `isStarting` is intentionally left
-    // `true` so the button stays disabled + in its loading state until the new
-    // page takes over. We only flip it back to `false` on a failure path (so the
-    // user can fix the URL and retry) — never after a successful redirect, which
-    // is what previously caused the button to flicker back to clickable.
-    try {
-      setIsStarting(true)
-      setStartError(null)
-
-      const trimmedEmail = email.trim()
-
-      const res = await fetch("/api/scan/start", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          url: value,
-          package: "free",
-          ...(trimmedEmail ? { email: trimmedEmail } : {}),
-          // Where this visitor first arrived from, so a sale can be traced
-          // back to the channel that produced it.
-          attribution: captureAttribution(),
-        }),
-      })
-
-      const payload = (await res.json()) as
-        | { ok: true; scanId: string }
-        | { ok: false; code?: string; message?: string }
-
-      if (
-        res.status === 409 &&
-        payload.ok === false &&
-        payload.code === "free_preview_used"
-      ) {
-        const target = `/result?url=${encodeURIComponent(value)}&freePreviewUsed=1`
-        router.push(target)
-        return // keep loading state — redirect in flight
-      }
-
-      if (payload.ok !== true || !payload.scanId) {
-        // Validation failed (blocklist, rate limit, unreachable URL, web-app
-        // page, …). Surface the precise reason and re-enable so they can retry.
-        setStartError(
-          (payload.ok === false && payload.message) ||
-            "Could not start your free audit. Please try again.",
-        )
-        setIsStarting(false)
-        return
-      }
-
-      // A paid click that gets this far has done the one thing we want it to
-      // do. Reported before the redirect so it fires while this page is alive.
-      trackRedditEvent("Lead")
-      trackOpenAiEvent("lead_created")
-
-      const target = `/result?url=${encodeURIComponent(value)}&scanId=${encodeURIComponent(payload.scanId)}`
-      router.push(target)
-      // keep loading state — redirect in flight
-    } catch {
-      setStartError("Could not start your free audit. Please try again.")
-      setIsStarting(false)
-    }
-  }
+  const submit = () => void paywall.start(url)
 
   return (
     <section className="relative flex min-h-[calc(100vh-4rem)] items-center overflow-hidden bg-slate-deep px-5 py-16 sm:px-8 md:px-12 md:py-20 lg:py-0">
@@ -182,30 +113,29 @@ export function Hero() {
             variants={fadeUp}
             className="mt-6 max-w-xl text-base leading-relaxed text-white/65 sm:text-lg"
           >
-            Get a free expert website audit in 120 seconds. We test usability,
-            broken functionality, UI bugs, mobile responsiveness, and SEO — then
-            give you a clear, actionable report your developer can fix today.
+            We open your site in a real browser and test it the way a visitor
+            would: usability, broken functionality, UI bugs, mobile
+            responsiveness and SEO. You get a clear, actionable report your
+            developer can fix today.
           </motion.p>
 
           {/* URL capture — sharp bordered input boxes */}
           <motion.div variants={fadeUp} className="mt-10">
             <div className="flex flex-col gap-3">
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-stretch">
-                <UrlInput value={url} onChange={setUrl} onSubmit={submit} />
-                <EmailInput value={email} onChange={setEmail} onSubmit={submit} />
-              </div>
-              <MagneticButton onClick={submit} isLoading={isStarting} />
+              <UrlInput value={url} onChange={setUrl} onSubmit={submit} />
+              <MagneticButton onClick={submit} isLoading={paywall.isChecking} />
             </div>
-            {startError ? (
-              <p className="mt-3 px-1 text-xs font-semibold text-[#fca5a5]">
-                {startError}
+            {paywall.error ? (
+              <p role="alert" className="mt-3 px-1 text-xs font-semibold text-[#fca5a5]">
+                {paywall.error}
               </p>
             ) : null}
             <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 px-1">
               <TrustItem label="No signup required" />
-              <TrustItem label="Free preview in about 2 minutes" />
-              <TrustItem label={`Full report from ${formatPackagePrice('basic')}`} />
+              <TrustItem label={`One-time payment from ${formatPackagePrice('basic')}`} />
+              <TrustItem label="Report in about 5 minutes" />
             </div>
+            {paywall.dialog}
           </motion.div>
 
           {/* Stats — dominant big numbers. Rendered with their final value:
@@ -219,7 +149,7 @@ export function Hero() {
           >
             <StatItem value="500+" label="Websites Audited" />
             <StatItem value="35+" label="Quality Checks" />
-            <StatItem value="2 min" label="Free Audit Time" />
+            <StatItem value="5 min" label="Report Delivery" />
             <StatItem value="10yr" label="QA Expertise" />
           </motion.div>
         </motion.div>
@@ -267,43 +197,6 @@ function UrlInput({
         className={cn(
           "h-14 w-full rounded-none border-2 border-slate-deep bg-white pl-11 pr-4",
           "font-mono text-base text-ink outline-none transition-colors placeholder:text-muted-ink",
-          "focus:border-accent-bright focus:ring-4 focus:ring-accent-bright/20",
-        )}
-      />
-    </div>
-  )
-}
-
-/* ------------------------------------------------------------------ */
-/*  Email input (optional)                                             */
-/* ------------------------------------------------------------------ */
-
-function EmailInput({
-  value,
-  onChange,
-  onSubmit,
-}: {
-  value: string
-  onChange: (v: string) => void
-  onSubmit: () => void
-}) {
-  return (
-    <div className="relative flex items-center sm:flex-[2]">
-      <Mail className="pointer-events-none absolute left-4 size-4 text-muted-ink" />
-      <input
-        id="audit-email"
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        onKeyDown={(e) => {
-          if (e.key === "Enter") onSubmit()
-        }}
-        type="email"
-        autoComplete="email"
-        placeholder="Email (optional)"
-        aria-label="Email (optional)"
-        className={cn(
-          "h-14 w-full rounded-none border-2 border-slate-deep bg-white pl-11 pr-4",
-          "text-base text-ink outline-none transition-colors placeholder:text-muted-ink",
           "focus:border-accent-bright focus:ring-4 focus:ring-accent-bright/20",
         )}
       />
@@ -368,11 +261,11 @@ function MagneticButton({
             className="qa-spin size-4 shrink-0 rounded-full border-2 border-white/35 border-t-white"
             aria-hidden
           />
-          Starting audit…
+          Checking your site…
         </>
       ) : (
         <>
-          Audit My Website Free
+          Test My Website
           <motion.span
             className="inline-flex"
             animate={{ x: [0, 3, 0] }}

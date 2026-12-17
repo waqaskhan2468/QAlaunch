@@ -3,7 +3,7 @@ import type { ToolPage } from './types'
 /**
  * Scanner-first landing pages at /tools/<slug>.
  *
- * Every tool page runs the same free scan. They exist because people search
+ * Every tool page leads to the same paid test. They exist because people search
  * for the job ("mobile friendly test", "check website for javascript errors"),
  * not the product, and each page explains what the scan covers for that job
  * and, plainly, what it does not. The scan never fills in and sends a form,
@@ -13,10 +13,10 @@ export const TOOLS: ToolPage[] = [
 	{
 		slug: 'mobile-friendly-test',
 		query: 'mobile friendly test',
-		title: 'Free Mobile-Friendly Test (Real Phone View)',
+		title: 'Mobile-Friendly Test (Real Phone View)',
 		description:
 			'Google retired its Mobile-Friendly Test in 2023. Check your site at real phone width: layout, tap targets, text size, menus and buttons that fail.',
-		h1: 'Free mobile-friendly test',
+		h1: 'Mobile-friendly test',
 		lead: 'Google switched off its Mobile-Friendly Test in December 2023. This one opens your site in a real browser at phone width and shows you what visitors on a phone actually get.',
 		answer:
 			'To check if a website is mobile friendly now, load it at a real phone width and look for sideways scrolling, text too small to read, buttons too close to tap, menus that do not open and elements that overlap. Google’s own Mobile-Friendly Test and the Mobile Usability report in Search Console were retired in December 2023, and Google points people to Lighthouse instead. Lighthouse scores speed and a few mobile basics; it does not tap through your menu or tell you a button is hidden behind a cookie banner.',
@@ -53,7 +53,7 @@ export const TOOLS: ToolPage[] = [
 		],
 		limits: [
 			'The scan uses Chromium at phone size, not a physical iPhone. Bugs that only happen in Safari’s engine need a real device to confirm.',
-			'The free scan covers your homepage. Other templates, such as product or blog pages, need a paid report or their own scan.',
+			'The Homepage plan covers your homepage. Other templates, such as product or blog pages, need a larger plan.',
 			'It cannot log in, so pages behind an account are out of reach.',
 		],
 		faqs: [
@@ -87,13 +87,13 @@ export const TOOLS: ToolPage[] = [
 	{
 		slug: 'contact-form-tester',
 		query: 'test contact form online',
-		title: 'Contact Form Tester: Check Your Form Free',
+		title: 'Contact Form Tester (Real Browser Check)',
 		description:
-			'Find out if your contact form can be used at all: submit button, validation, mobile layout and the errors behind it. Free real-browser check.',
+			'Find out if your contact form can be used at all: submit button, validation, mobile layout and the errors behind it. Real-browser check.',
 		h1: 'Contact form tester',
 		lead: 'A form can look perfect and still lose every message. This check opens your page in a real browser and tests the parts of the form a visitor touches.',
 		answer:
-			'To test a contact form properly you need two checks: that a visitor can actually complete and submit it, on desktop and on a phone, and that the message then arrives where it should. This free scan handles the first part in a real browser: it finds the form, presses submit on an empty form to see whether validation appears, checks the layout at phone width, and records JavaScript errors and failed requests. The second part, delivery to your inbox, only you can confirm, by sending yourself a test message from a private window.',
+			'To test a contact form properly you need two checks: that a visitor can actually complete and submit it, on desktop and on a phone, and that the message then arrives where it should. This scan handles the first part in a real browser: it finds the form, presses submit on an empty form to see whether validation appears, checks the layout at phone width, and records JavaScript errors and failed requests. The second part, delivery to your inbox, only you can confirm, by sending yourself a test message from a private window.',
 		checks: [
 			{
 				title: 'Validation on an empty submit',
@@ -120,7 +120,7 @@ export const TOOLS: ToolPage[] = [
 		limits: [
 			'The scan does not fill in and send real messages, so it cannot confirm that an email reached your inbox. That would also fill your inbox with test leads.',
 			'It does not get past CAPTCHA challenges, and it should not: if your form has one, the delivery test has to be done by hand.',
-			'The free scan looks at your homepage form; forms on other pages need a paid report or the manual test.',
+			'The Homepage plan looks at your homepage form; forms on other pages need a larger plan or the manual test.',
 		],
 		faqs: [
 			{
@@ -152,11 +152,11 @@ export const TOOLS: ToolPage[] = [
 		query: 'broken button checker',
 		title: 'Broken Button Checker: Find Dead Buttons',
 		description:
-			'Link checkers miss buttons that run on JavaScript. Find buttons and menus that do nothing, on desktop and phone, with a free real-browser scan.',
+			'Link checkers miss buttons that run on JavaScript. Find buttons and menus that do nothing, on desktop and phone, with a real-browser scan.',
 		h1: 'Broken button checker',
 		lead: 'A broken link checker reads the addresses in your links. It cannot tell you that your Book now button does nothing when someone taps it. This scan clicks.',
 		answer:
-			'To find buttons that do not work, you have to click them in a real browser and watch what happens, because most modern buttons are driven by JavaScript rather than a plain link a crawler can read. This free scan loads your page on desktop and at phone width, clicks the main call to action, follows navigation links, and records any JavaScript error or failed request along the way. A button that is visible but leads nowhere, or one covered by another element on a phone, shows up in the report with a screenshot.',
+			'To find buttons that do not work, you have to click them in a real browser and watch what happens, because most modern buttons are driven by JavaScript rather than a plain link a crawler can read. This scan loads your page on desktop and at phone width, clicks the main call to action, follows navigation links, and records any JavaScript error or failed request along the way. A button that is visible but leads nowhere, or one covered by another element on a phone, shows up in the report with a screenshot.',
 		checks: [
 			{
 				title: 'Main call to action',
@@ -215,11 +215,11 @@ export const TOOLS: ToolPage[] = [
 		query: 'check website for javascript errors online',
 		title: 'JavaScript Error Checker for Any Website',
 		description:
-			'See the JavaScript errors and failed requests your site throws for real visitors, on desktop and phone, without opening DevTools. Free scan.',
+			'See the JavaScript errors and failed requests your site throws for real visitors, on desktop and phone, without opening DevTools. Real-browser scan.',
 		h1: 'JavaScript error checker',
 		lead: 'Plugin and theme support teams always ask the same thing: what does your console say? This scan answers it for you, from a real browser, as an anonymous visitor.',
 		answer:
-			'To check a website for JavaScript errors, load it in a real browser with the developer console open and note every red error, including ones that appear only after you interact with the page. This free scan does that automatically: it opens your page in Chromium on desktop and at phone width, records console errors and failed network requests while it clicks the main button and follows links, and lists each error with the file it came from. Errors that happen only for logged-out visitors, which you never see while signed in, show up here.',
+			'To check a website for JavaScript errors, load it in a real browser with the developer console open and note every red error, including ones that appear only after you interact with the page. This scan does that automatically: it opens your page in Chromium on desktop and at phone width, records console errors and failed network requests while it clicks the main button and follows links, and lists each error with the file it came from. Errors that happen only for logged-out visitors, which you never see while signed in, show up here.',
 		checks: [
 			{
 				title: 'Console errors on load',
@@ -276,13 +276,13 @@ export const TOOLS: ToolPage[] = [
 	{
 		slug: 'website-bug-checker',
 		query: 'website bug checker',
-		title: 'Free Website Bug Checker (Real Browser)',
+		title: 'Website Bug Checker (Real Browser)',
 		description:
-			'Check your website for broken buttons, dead links, mobile layout bugs, JavaScript errors, accessibility and speed. Free real-browser scan, no signup.',
-		h1: 'Free website bug checker',
+			'Check your website for broken buttons, dead links, mobile layout bugs, JavaScript errors, accessibility and speed. Real-browser scan, no signup.',
+		h1: 'Website bug checker',
 		lead: 'SEO audits tell you about keywords and backlinks. This tells you what is broken for the people who visit, found the way a tester would find it: by using the site.',
 		answer:
-			'To check a website for bugs, open it as a stranger would, on a computer and on a phone, and try the things a visitor does: read, tap the main button, use the menu, follow links, fill in the form. This free scan does that in a real browser and reports what fails, including broken buttons and links, layout problems at phone width, JavaScript errors, accessibility barriers, placeholder text, and slow loading, each with a screenshot and a suggested fix. It is a bug check, not an SEO audit: it is about whether the site works.',
+			'To check a website for bugs, open it as a stranger would, on a computer and on a phone, and try the things a visitor does: read, tap the main button, use the menu, follow links, fill in the form. This scan does that in a real browser and reports what fails, including broken buttons and links, layout problems at phone width, JavaScript errors, accessibility barriers, placeholder text, and slow loading, each with a screenshot and a suggested fix. It is a bug check, not an SEO audit: it is about whether the site works.',
 		checks: [
 			{
 				title: 'Functionality',
@@ -312,17 +312,17 @@ export const TOOLS: ToolPage[] = [
 		reading: [
 			'Fix by severity, not by count. One broken main button costs more than ten small contrast warnings.',
 			'Each finding has a screenshot showing where it is. Check it yourself before handing it to a developer; occasionally a finding needs a human eye to confirm.',
-			'The free result shows your top issues. The full report lists every issue with fix instructions, which is what you hand to whoever builds the site.',
+			'The report lists every issue with fix instructions, which is what you hand to whoever builds the site.',
 		],
 		limits: [
 			'No automated check finds every bug. It covers what a visitor sees and touches on load, not every path through a complex app.',
 			'It cannot log in, send real form messages or complete a purchase. Those flows need the manual test.',
-			'The free scan covers the homepage; paid reports cover up to 5 or 10 pages.',
+			'The Homepage plan covers one page; the larger plans cover up to 5 or 10 pages.',
 		],
 		faqs: [
 			{
 				q: 'Is there a free tool to find bugs on my website?',
-				a: 'Yes, this one. The free scan runs on your homepage with no signup and shows your top issues. Browser developer tools are also free, if you know where to look.',
+				a: 'For parts of the job, yes. Browser developer tools show console errors and Google Lighthouse measures speed, both free, if you know where to look. This test is a one-time payment because it runs a real browser session on your site and reviews what a visitor would see.',
 			},
 			{
 				q: 'What is the difference between an SEO audit and a bug check?',
@@ -343,7 +343,7 @@ export const TOOLS: ToolPage[] = [
 	{
 		slug: 'ai-website-tester',
 		query: 'ai website tester',
-		title: 'AI Website Tester: Free Real-Browser Scan',
+		title: 'AI Website Tester: Real-Browser Scan',
 		description:
 			'An AI website tester that opens your site in a real browser, clicks through it on desktop and phone, and explains every problem in plain English.',
 		h1: 'AI website tester',
@@ -389,7 +389,7 @@ export const TOOLS: ToolPage[] = [
 			},
 			{
 				q: 'Is AI website testing free?',
-				a: 'The scan of your homepage is free with no signup and shows your top issues. A full report with every issue and fix instructions is a one-time payment, with no subscription.',
+				a: 'No. Each test opens a real browser and runs an AI review, which costs money to run, so the report is a one-time payment with no subscription. Nothing is charged until you choose a plan.',
 			},
 		],
 		sources: [

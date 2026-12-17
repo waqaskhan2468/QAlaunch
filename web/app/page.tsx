@@ -42,7 +42,7 @@ const structuredData = {
   operatingSystem: "Web",
   url: "https://getqalaunch.com",
   description:
-    `AI website audit tool by a senior QA engineer. Find UI bugs, broken buttons & mobile issues on any site. Free scan in about 2 minutes; full reports from ${formatPackagePrice('basic')}.`,
+    `AI website audit tool by a senior QA engineer. Find UI bugs, broken buttons & mobile issues on any site. One-time reports from ${formatPackagePrice('basic')}, ready in about 5 minutes.`,
   offers: {
     "@type": "AggregateOffer",
     priceCurrency: "USD",

@@ -112,8 +112,7 @@ export default function TermsPage() {
 								</li>
 								<li>Do not use automated tools to submit bulk scan requests.</li>
 								<li>
-									Do not attempt to circumvent the one-free-scan-per-domain
-									limit.
+									Do not attempt to circumvent scan limits or payment.
 								</li>
 							</ul>
 						</LegalSection>

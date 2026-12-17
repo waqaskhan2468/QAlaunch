@@ -7,9 +7,9 @@ import { TOOLS } from "@/lib/seo-pages/tools"
 
 export const metadata: Metadata = {
 	alternates: { canonical: "/tools" },
-	title: "Free Website Testing Tools",
+	title: "Website Testing Tools",
 	description:
-		"Free real-browser website checks: mobile-friendly test, form tester, broken button and link checker, and an AI website tester. No signup.",
+		"Real-browser website checks: mobile-friendly test, form tester, broken button and link checker, and an AI website tester. No signup.",
 }
 
 export default function ToolsIndexPage() {
@@ -19,7 +19,7 @@ export default function ToolsIndexPage() {
 			<main className="bg-white min-h-screen pt-16">
 				<div className="max-w-3xl mx-auto px-6 py-14">
 					<h1 className="text-3xl md:text-4xl font-extrabold leading-tight tracking-tight mb-4 text-[#09111f]">
-						Free website testing tools
+						Website testing tools
 					</h1>
 					<p className="text-[#3b4253] text-lg leading-relaxed mb-10 max-w-2xl">
 						Every tool runs the same real-browser scan: your site opened on desktop and phone, clicked through like a

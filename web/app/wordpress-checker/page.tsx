@@ -72,7 +72,7 @@ const FAQS = [
 	},
 	{
 		q: 'What does the full scan check that this page does not?',
-		a: 'The free scan opens your site in a real browser and uses it the way a visitor would: it follows your links to find the broken ones, submits forms to see whether they actually work, renders the page at phone width to catch buttons pushed off screen, runs accessibility checks and captures console errors. This page reads one response; the scan interacts with the site.',
+		a: 'The full scan is a paid, one-time test. It opens your site in a real browser and uses it the way a visitor would: it follows your links to find the broken ones, submits forms to see whether they actually work, renders the page at phone width to catch buttons pushed off screen, runs accessibility checks and captures console errors. This page reads one response; the scan interacts with the site.',
 	},
 ]
 
@@ -181,7 +181,7 @@ export default function Page() {
 						the screen on a phone — that needs a browser to actually use the site, which
 						is what the{' '}
 						<Link href='/' className='font-semibold text-brand hover:underline'>
-							free scan
+							full scan
 						</Link>{' '}
 						does.
 					</p>

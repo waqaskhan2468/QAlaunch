@@ -12,7 +12,7 @@ import { formatPackagePrice } from '@/components/pricing/pricing-plans'
  */
 
 /** Shared answer to "What does it cost?" on every platform page. */
-const COST_ANSWER = `The free scan shows your top issues with no signup. Full reports are one-time purchases from ${formatPackagePrice('basic')} (your homepage) to ${formatPackagePrice('premium')} (up to 10 pages). No subscription.`
+const COST_ANSWER = `Reports are one-time purchases from ${formatPackagePrice('basic')} (your homepage) to ${formatPackagePrice('premium')} (up to 10 pages). No subscription, no signup, and a full refund if the report can't be delivered.`
 
 export type PlatformIssue = {
 	title: string
@@ -55,9 +55,9 @@ export const BASE44: PlatformConfig = {
 	slug: 'for-base44',
 	name: 'Base44',
 	eyebrow: 'FOR BASE44 BUILDERS',
-	title: 'Base44 App Testing — Find Bugs in 2 Minutes',
+	title: 'Base44 App Testing — Real-Browser Bug Test',
 	description:
-		'Free QA audit for Base44 apps. A real browser opens your published app and finds broken sign-up, mobile breaks, and dead buttons — in 2 minutes, no signup.',
+		'QA audit for Base44 apps. A real browser opens your published app and finds broken sign-up, mobile breaks, and dead buttons. No signup, report in about 5 minutes.',
 	ogTitle: 'Test Your Base44 App — Find Bugs Before Your Users Do',
 	ogDescription:
 		'The Base44 editor shows you a logged-in, desktop view. QAlaunch checks your published app the way a stranger on a phone sees it.',
@@ -125,21 +125,21 @@ export const BASE44: PlatformConfig = {
 	],
 	midCtaHeading: 'See what a stranger sees on your Base44 app',
 	bottomCtaHeading: 'Find it before your first real user does',
-	bottomCtaButton: 'Audit My Base44 App Free →',
+	bottomCtaButton: 'Test My Base44 App →',
 	related: [
 		{ href: '/blog/test-base44-app-before-launch', label: 'the full Base44 pre-launch checklist' },
 		{ href: '/blog/vibe-coding-website-bugs', label: '9 bugs every AI-built site ships with' },
 	],
-	heroNote: 'Free · No signup · Results in ~2 min',
+	heroNote: `No signup · One-time from ${formatPackagePrice('basic')} · Report in ~5 min`,
 }
 
 export const REPLIT: PlatformConfig = {
 	slug: 'for-replit',
 	name: 'Replit',
 	eyebrow: 'FOR REPLIT BUILDERS',
-	title: 'Replit App Testing — Find Bugs in 2 Minutes',
+	title: 'Replit App Testing — Real-Browser Bug Test',
 	description:
-		'Free QA audit for Replit apps. A real browser opens your deployed app and finds broken pages, mobile breaks, and dead buttons — in 2 minutes, no signup.',
+		'QA audit for Replit apps. A real browser opens your deployed app and finds broken pages, mobile breaks, and dead buttons. No signup, report in about 5 minutes.',
 	ogTitle: 'Test Your Replit App — Find Bugs Before Your Users Do',
 	ogDescription:
 		'"Works in the editor, fails in production" is the most common Replit bug. QAlaunch checks your deployed app the way a real visitor gets it.',
@@ -207,21 +207,21 @@ export const REPLIT: PlatformConfig = {
 	],
 	midCtaHeading: 'Check your deployed Replit app',
 	bottomCtaHeading: 'Test the deployment, not the preview',
-	bottomCtaButton: 'Audit My Replit App Free →',
+	bottomCtaButton: 'Test My Replit App →',
 	related: [
 		{ href: '/blog/vibe-coding-website-bugs', label: '9 bugs every AI-built site ships with' },
 		{ href: '/blog/website-looks-fine-on-desktop-broken-on-mobile', label: 'why sites break on mobile but not desktop' },
 	],
-	heroNote: 'Free · No signup · Results in ~2 min',
+	heroNote: `No signup · One-time from ${formatPackagePrice('basic')} · Report in ~5 min`,
 }
 
 export const V0: PlatformConfig = {
 	slug: 'for-v0',
 	name: 'v0',
 	eyebrow: 'FOR v0 BUILDERS',
-	title: 'v0 App Testing — Find Bugs in 2 Minutes',
+	title: 'v0 App Testing — Real-Browser Bug Test',
 	description:
-		'Free QA audit for v0 apps. A real browser opens your deployed site and finds broken layouts, mobile breaks, and dead buttons — in 2 minutes, no signup.',
+		'QA audit for v0 apps. A real browser opens your deployed site and finds broken layouts, mobile breaks, and dead buttons. No signup, report in about 5 minutes.',
 	ogTitle: 'Test Your v0 App — Find Bugs Before Your Users Do',
 	ogDescription:
 		'Perfect in the v0 preview, broken in production is the most reported v0 problem. QAlaunch checks the deployed site as a real visitor.',
@@ -289,24 +289,24 @@ export const V0: PlatformConfig = {
 	],
 	midCtaHeading: 'Check your deployed v0 app',
 	bottomCtaHeading: 'See the deployed site as a visitor sees it',
-	bottomCtaButton: 'Audit My v0 App Free →',
+	bottomCtaButton: 'Test My v0 App →',
 	related: [
 		{ href: '/blog/vibe-coding-website-bugs', label: '9 bugs every AI-built site ships with' },
 		{ href: '/blog/website-looks-fine-on-desktop-broken-on-mobile', label: 'why sites break on mobile but not desktop' },
 	],
-	heroNote: 'Free · No signup · Results in ~2 min',
+	heroNote: `No signup · One-time from ${formatPackagePrice('basic')} · Report in ~5 min`,
 }
 
 export const CLAUDE: PlatformConfig = {
 	slug: 'for-claude',
 	name: 'Claude',
 	eyebrow: 'FOR SITES BUILT WITH CLAUDE',
-	title: 'Test a Website Built With Claude — Free Scan',
+	title: 'Test a Website Built With Claude — Real-Browser QA',
 	description:
-		'Free QA audit for sites built with Claude. A real browser finds broken links, mobile layout breaks, and forms that fail — in 2 minutes, no signup.',
+		'QA audit for sites built with Claude. A real browser finds broken links, mobile layout breaks, and forms that fail. No signup, report in about 5 minutes.',
 	ogTitle: 'Test a Website You Built With Claude',
 	ogDescription:
-		'Claude writes the code; nobody checks the result in a real browser on a real phone. QAlaunch does, in about two minutes.',
+		'Claude writes the code; nobody checks the result in a real browser on a real phone. QAlaunch does, and reports back in about five minutes.',
 	headlineLead: 'Claude wrote the code.',
 	headlineAccent: 'Who checked the result?',
 	intro:
@@ -371,12 +371,12 @@ export const CLAUDE: PlatformConfig = {
 	],
 	midCtaHeading: 'Check the site Claude built for you',
 	bottomCtaHeading: 'Get a fix list you can paste back into Claude',
-	bottomCtaButton: 'Audit My Website Free →',
+	bottomCtaButton: 'Test My Website →',
 	related: [
 		{ href: '/blog/vibe-coding-website-bugs', label: '9 bugs every AI-built site ships with' },
 		{ href: '/blog/contact-form-not-working', label: 'why contact forms fail silently' },
 	],
-	heroNote: 'Free · No signup · Results in ~2 min',
+	heroNote: `No signup · One-time from ${formatPackagePrice('basic')} · Report in ~5 min`,
 }
 
 export const PLATFORMS: PlatformConfig[] = [BASE44, REPLIT, V0, CLAUDE]

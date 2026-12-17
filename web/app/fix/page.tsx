@@ -28,7 +28,7 @@ export default function FixIndexPage() {
 						explains the cause, the fix, and how to check it worked.
 					</p>
 					<div className="mb-12">
-						<ScanBox heading="Or find your site's problems in two minutes" />
+						<ScanBox heading="Or have your site tested in a real browser" />
 					</div>
 					<div className="grid gap-10 md:grid-cols-2">
 						{platforms.map((p) => (

@@ -15,6 +15,7 @@ import {
 	type ProjectSize,
 } from '@/lib/qa-pricing/estimate'
 import { cn } from '@/lib/utils'
+import { formatPackagePrice } from '@/components/pricing/pricing-plans'
 
 type Status = 'idle' | 'sending' | 'sent' | 'error'
 
@@ -265,8 +266,8 @@ export function QaCostCalculator() {
 								A scan may be all you need here
 							</span>
 							<span className='mt-0.5 block text-[13px] leading-relaxed text-white/60'>
-								Run the free one first. If it finds nothing worrying, you have saved
-								yourself the project.
+								Run one first, from {formatPackagePrice('basic')}. If it finds nothing
+								worrying, you have saved yourself the project.
 							</span>
 						</span>
 					</Link>

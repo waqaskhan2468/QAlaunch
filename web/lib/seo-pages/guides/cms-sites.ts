@@ -258,7 +258,7 @@ export const GUIDES: FixGuide[] = [
 		scanFlags: [
 			'Navigation and on-page links that return 404, which is exactly how this fault looks from outside.',
 			'How the site responds to a deliberately missing path, so you can tell a server 404 from your theme’s 404 page.',
-			'The free scan covers the homepage only, which is the one page that works here; its link check is what exposes the broken inner pages.',
+			'The Homepage plan covers the homepage only, which is the one page that works here; its link check is what exposes the broken inner pages.',
 		],
 		faqs: [
 			{
@@ -954,7 +954,7 @@ export const GUIDES: FixGuide[] = [
 			'Horizontal overflow at phone width, flagged from the screenshots by the visual review with the area that sticks out.',
 			'Overlapping or clipped elements on the phone layout.',
 			'Layout shift while the page loads, which off-screen animations can cause.',
-			'Only the pages included in the scan are checked: the free scan covers the homepage, so a wide element on an inner page needs a paid report or your own swipe test.',
+			'Only the pages included in the scan are checked: the Homepage plan covers the homepage, so a wide element on an inner page needs a larger plan or your own swipe test.',
 		],
 		faqs: [
 			{
