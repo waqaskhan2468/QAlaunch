@@ -8,13 +8,14 @@ import Link from 'next/link'
 import { SiteNav } from '@/components/site/site-nav'
 import { SiteFooter } from '@/components/site/site-footer'
 import { ScanBox } from '@/components/seo/scan-box'
+import { BuilderAuditBlock } from '@/components/platform/builder-audit-block'
 import { PACKAGE_PRICE_USD, formatPackagePrice } from '@/components/pricing/pricing-plans'
 import { faqPageSchema, jsonLd } from "@/lib/seo/structured-data"
 
 export const metadata: Metadata = {
   alternates: { canonical: '/for-lovable' },
-title: 'Lovable App Testing — Real-Browser Bug Test',
-  description: 'QA audit for Lovable sites. A real browser finds broken links, mobile layout bugs, invisible buttons, and forms that fail. No signup, report in about 5 minutes.',
+title: `Lovable App Testing & Site Audit, From ${formatPackagePrice('basic')}`,
+  description: `Lovable site audit from ${formatPackagePrice('basic')}. A real browser tests your published app for broken links, mobile layout bugs and forms that fail. Report with fixes in 5 minutes.`,
   openGraph: {
     title: 'Test Your Lovable Website — Find Frontend Bugs Before Launch',
     description: 'Automated real-browser QA audit for websites built with Lovable. Broken links, mobile issues and usability bugs.',
@@ -168,6 +169,8 @@ export default function ForLovablePage() {
           </div>
         </div>
       </section>
+
+      <BuilderAuditBlock name='Lovable' />
 
       {/* How it works */}
       <section className="py-16 px-6">

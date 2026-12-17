@@ -50,12 +50,36 @@ finished free results are untouched, so the switch is reversible.
 Pre-scan events (`site_checked`, `plan_clicked`) go to `paywall_events`
 (`supabase/paywall_events.sql`), because `funnel_events` needs a scan id.
 
+## Free checkers (no scan, no cost)
+
+Added 2026-12-17. `/website-launch-checker`, `/ai-app-checker`,
+`/google-index-checker`, `/ai-crawler-checker` and `/website-qa-checklist` all
+run on one engine, `lib/site-check/`:
+
+- `fetch.ts` — `safeFetch`: plain HTTP with redirects followed by hand so every
+  hop is checked against private addresses.
+- `robots.ts` — robots.txt parsed and resolved the way crawlers do (RFC 9309).
+- `parse.ts` — page facts, builder fingerprints, secret patterns (kind only,
+  never the value).
+- `run.ts` — `runSiteCheck(url, slice)` with slices `launch | builder | index | ai`;
+  at most nine requests, no browser, no AI.
+- `checklist.ts` — the QA checklist items; `autoFrom` ties an item to a check id.
+
+`POST /api/site-check` is the only entry point (6 per minute per IP). The shared
+UI is `components/site-check/`. Rules these must keep: report only what a
+response showed, end every result with what was not tested, stop on 401/403/429/503
+instead of retrying, never send a crawler's user agent, never query a site's
+database. Usage is logged to `paywall_events` as `tool_used` with the slice in
+`outcome`.
+
 ## Directory map (`web/`)
 
 | Path | Role |
 |------|------|
 | `app/api/scan/check` | Pre-payment check: is this URL testable (no scan row, no cost) |
 | `components/paywall/` | `useSitePaywall` hook + plan picker dialog |
+| `app/api/site-check` | Free checkers: fetch-only checks, no scan row |
+| `lib/site-check/` | Engine behind the free checkers and the QA checklist |
 | `app/api/scan/start` | Validate URL, enqueue Inngest job |
 | `lib/inngest/functions/run-scan.ts` | Orchestrates Inngest steps |
 | `lib/scan/steps/` | Thin step handlers (DB, env checks, errors) |

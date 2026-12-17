@@ -72,7 +72,7 @@ export function PhpChecker() {
 					placeholder='yourwebsite.com'
 					aria-label='Your website address'
 					autoComplete='url'
-					className='h-13 min-w-0 flex-1 rounded-xl border-2 border-border-soft px-4 text-[16px] text-ink outline-none transition-colors placeholder:text-muted-ink focus:border-brand'
+					className='h-13 w-full min-w-0 shrink-0 sm:w-auto sm:flex-1 sm:shrink rounded-xl border-2 border-border-soft px-4 text-[16px] text-ink outline-none transition-colors placeholder:text-muted-ink focus:border-brand'
 				/>
 				<button
 					type='submit'

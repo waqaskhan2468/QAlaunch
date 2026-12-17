@@ -5,6 +5,7 @@ import { notFound } from "next/navigation"
 import { SiteNav } from "@/components/site/site-nav"
 import { SiteFooter } from "@/components/site/site-footer"
 import { ScanBox } from "@/components/seo/scan-box"
+import { SiteChecker } from "@/components/site-check/site-checker"
 import { ManualAuditCta } from "@/components/seo/manual-audit-cta"
 import { ALL_GUIDES, getGuide, guidePath, relatedGuides } from "@/lib/seo-pages"
 import { PLATFORMS } from "@/lib/seo-pages/platforms"
@@ -21,6 +22,15 @@ import { articleSchema, faqPageSchema, jsonLd, SITE_URL } from "@/lib/seo/struct
  */
 
 export const dynamicParams = false
+
+/**
+ * Guides about a site missing from Google get the free indexability check in
+ * place of the paid scan box. The reader's question is "which of these causes
+ * is mine?", and the check answers it from their own address in seconds; the
+ * paid browser test does not look for noindex tags, so offering it first here
+ * was the wrong tool. The check's result still ends on the browser test.
+ */
+const INDEX_PROBLEMS = new Set(["site-not-on-google", "site-not-showing-on-google", "pages-not-indexed", "staging-domain-in-google"])
 
 export async function generateStaticParams() {
 	return ALL_GUIDES.map((g) => ({ platform: g.platform, problem: g.problem }))
@@ -93,7 +103,18 @@ export default async function FixGuidePage({ params }: { params: Params }) {
 						{guide.answer}
 					</p>
 
-					<ScanBox heading={`Check if your ${info.name === "Any website" ? "site" : info.name + " site"} has this problem`} />
+					{INDEX_PROBLEMS.has(guide.problem) ? (
+						<div>
+							<h2 className="text-xl font-bold text-[#09111f] mb-3">Check which cause applies to your site</h2>
+							<SiteChecker
+								slice="index"
+								buttonLabel="Check this page"
+								note="Free, no signup. Reads the instructions your site gives Google: noindex, robots.txt, canonical, redirects and sitemap."
+							/>
+						</div>
+					) : (
+						<ScanBox heading={`Check if your ${info.name === "Any website" ? "site" : info.name + " site"} has this problem`} />
+					)}
 
 					<h2 className="text-2xl font-bold text-[#09111f] mt-12 mb-3">What you&apos;ll see</h2>
 					<p className="text-[#3b4253] leading-relaxed mb-10">{guide.symptom}</p>
