@@ -40,6 +40,9 @@ result) goes through `useSitePaywall` in `components/paywall/site-paywall.tsx`:
    web-app detection). No browser, no AI, no scan row.
 2. Plan picker dialog, with the checked URL carried into
    `/checkout?package=…&url=…` (`&ack=1` when the web-app notice was shown).
+   Above the prices it shows one real finding from the public sample report;
+   below them, `AskQaForm` lets a visitor who will not pay send a lead to
+   `/api/audit-enquiry` (`source: "plan_popup"`).
 3. Checkout → `POST /api/scan/start` with a paid package → Paddle → webhook
    starts the Inngest run below.
 

@@ -2,12 +2,14 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
+import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight, Check, CircleCheck, FileText, X } from 'lucide-react'
 
 import { captureAttribution } from '@/lib/analytics/attribution'
 import { trackOpenAiEvent } from '@/lib/analytics/openai'
 import { trackRedditEvent } from '@/lib/analytics/reddit'
+import { AskQaForm } from '@/components/paywall/ask-qa-form'
 import { plans, type CheckoutPackageSlug } from '@/components/pricing/pricing-plans'
 import { isValidPublicWebsiteUrl } from '@/lib/validation/url'
 import { cn } from '@/lib/utils'
@@ -203,10 +205,9 @@ export function PlanPickerDialog({
 						Choose how much of your site to test
 					</h2>
 					<p className='mt-2 text-[13.5px] leading-relaxed text-body sm:text-[14.5px]'>
-						This is not an SEO score or a scan of your code. We open your site in a real
-						Chrome browser, at desktop and phone screen sizes, and use it the way a
-						visitor would. An AI review designed by a senior QA engineer then turns what
-						happened into a report your developer can act on.
+						Not an SEO score. We open your site in a real Chrome browser, at desktop and
+						phone size, and use it like a visitor. An AI review designed by a senior QA
+						engineer turns that into a report your developer can act on.
 					</p>
 				</div>
 
@@ -222,6 +223,40 @@ export function PlanPickerDialog({
 							.
 						</div>
 					)}
+
+					{/* Proof before price. A real finding from the public sample report
+					    (scan 086415bc…), cropped from its phone screenshot: the button
+					    covers the start of "Combination Pliers". Chosen because nothing
+					    that only reads page source could catch it. Labelled as another
+					    site, so it cannot be read as a claim about the visitor's. */}
+					<figure className='mb-6 overflow-hidden border border-border-soft bg-surface-soft sm:flex sm:items-stretch'>
+						<Image
+							src='/sample-finding-hidden-title.webp'
+							alt='Phone screenshot of a shop: a round red button covers the first letters of the product name Combination Pliers'
+							width={560}
+							height={240}
+							unoptimized
+							className='h-auto w-full object-cover sm:w-[250px] sm:shrink-0'
+						/>
+						<figcaption className='px-4 py-3 text-[13.5px] leading-snug text-body'>
+							<span className='text-[11.5px] font-bold uppercase tracking-wider text-muted-ink'>
+								Real example, from a demo shop
+							</span>
+							<strong className='mt-1 block text-[14.5px] text-ink'>
+								On a phone, a button covers the product name
+							</strong>
+							<span className='mt-1 block'>
+								On a laptop the same name shows in full. Our test caught this by opening
+								the page at phone size.{' '}
+								<Link
+									href='/sample-report'
+									target='_blank'
+									className='font-bold text-brand underline underline-offset-2'>
+									See the full report
+								</Link>
+							</span>
+						</figcaption>
+					</figure>
 
 					<div className='grid gap-3 sm:grid-cols-3'>
 						{options.map((p) => (
@@ -269,6 +304,8 @@ export function PlanPickerDialog({
 						completes, and the PDF report is emailed in about 5 minutes. Full refund if
 						it can&rsquo;t be delivered.
 					</p>
+
+					<AskQaForm url={site.url} host={site.host} />
 
 					<div className='mt-5 border-t border-border-soft pt-5'>
 						<h3 className='text-[13px] font-bold uppercase tracking-wider text-muted-ink'>
