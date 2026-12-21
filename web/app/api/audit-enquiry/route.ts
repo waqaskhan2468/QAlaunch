@@ -67,7 +67,16 @@ export const POST = asyncHandler(async (req: Request) => {
 		return NextResponse.json({ ok: true });
 	}
 
-	const { name, email, whatsapp, websiteUrl, scanId, concern } = parsed.data;
+	const { name, email, whatsapp, websiteUrl, scanId, concern, source } = parsed.data;
+
+	// The plan popup never mentions the $299 audit or a turnaround, so an alert
+	// that did would have the reply open with a promise nobody made.
+	const fromPlanPopup = source === 'plan_popup';
+	const heading = fromPlanPopup ? 'Lead from the pricing popup' : 'Manual audit enquiry — $299';
+	const footer =
+		fromPlanPopup ?
+			'They saw the $19–$99 plans and asked for a person instead. The popup promised a reply with what you would test and what it would cost.'
+		:	'You promised 3 business days turnaround on the page.';
 
 	if (!process.env.RESEND_API_KEY || !process.env.FROM_EMAIL) {
 		console.error('[audit-enquiry] RESEND_API_KEY or FROM_EMAIL not set');
@@ -84,7 +93,7 @@ export const POST = asyncHandler(async (req: Request) => {
 	const html = `<!doctype html>
 <html lang="en"><body style="margin:0;padding:24px;background:#F4F8FC;font-family:'Segoe UI',Arial,Helvetica,sans-serif;">
 	<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;margin:0 auto;background:#FFFFFF;border:1px solid #DDE6F0;border-radius:12px;overflow:hidden;">
-		<tr><td style="padding:18px 24px;background:#0E7C5E;font-size:16px;font-weight:700;color:#FFFFFF;">Manual audit enquiry — $299</td></tr>
+		<tr><td style="padding:18px 24px;background:#0E7C5E;font-size:16px;font-weight:700;color:#FFFFFF;">${heading}</td></tr>
 		<tr><td style="padding:20px 12px;">
 			<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
 				${row('Name', name)}
@@ -95,13 +104,13 @@ export const POST = asyncHandler(async (req: Request) => {
 			</table>
 			<div style="margin:16px 12px 0;padding-top:16px;border-top:1px solid #DDE6F0;font-size:13px;font-weight:600;color:#3B536B;">What they are worried about</div>
 			<div style="margin:6px 12px 0;font-size:13px;line-height:21px;color:#18293A;white-space:pre-wrap;">${concern ? escapeHtml(concern) : '—'}</div>
-			<div style="margin:18px 12px 0;padding-top:14px;border-top:1px solid #DDE6F0;font-size:12px;color:#6B7C8F;">Reply to this email to answer them directly. You promised 3 business days turnaround on the page.</div>
+			<div style="margin:18px 12px 0;padding-top:14px;border-top:1px solid #DDE6F0;font-size:12px;color:#6B7C8F;">Reply to this email to answer them directly. ${footer}</div>
 		</td></tr>
 	</table>
 </body></html>`;
 
 	const text = [
-		'Manual audit enquiry — $299',
+		heading,
 		'',
 		`Name: ${name}`,
 		`Email: ${email}`,
@@ -113,14 +122,14 @@ export const POST = asyncHandler(async (req: Request) => {
 		concern || '—',
 		'',
 		'Reply to this email to answer them directly.',
-		'The page promises 3 business days turnaround.',
+		footer,
 	].join('\n');
 
 	const { error } = await resend.emails.send({
 		from: `QAlaunch Audit Enquiry <${process.env.FROM_EMAIL}>`,
 		to: ENQUIRY_RECIPIENT,
 		replyTo: email,
-		subject: headerSafe(`Manual audit enquiry — ${site}`),
+		subject: headerSafe(`${fromPlanPopup ? 'Popup lead' : 'Manual audit enquiry'} — ${site}`),
 		html,
 		text,
 	});
@@ -138,6 +147,7 @@ export const POST = asyncHandler(async (req: Request) => {
 		JSON.stringify({
 			ts: new Date().toISOString(),
 			event: 'audit_enquiry_received',
+			source: source ?? null,
 			site,
 			scanId: scanId ?? null,
 		}),

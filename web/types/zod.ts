@@ -174,6 +174,8 @@ export const auditEnquirySchema = z.object({
 	scanId: singleLine(64, 'Scan ID').optional(),
 	/** Free-text: what they are most worried about. */
 	concern: z.string().trim().max(2000).optional(),
+	/** Which form sent it. Not an enum: a stale tab must never reject a real lead. */
+	source: singleLine(40, 'Source').optional(),
 	company: honeypot,
 });
 

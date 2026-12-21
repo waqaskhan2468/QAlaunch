@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -206,5 +206,74 @@ describe('the plan picker makes no claim about a site that has not been tested',
 
 	it('carries the checked address into checkout for every plan', () => {
 		expect(rendered).toContain('/checkout?package=${slug}&url=${encodeURIComponent(site.url)}');
+	});
+
+	it('shows the sample finding before the prices, labelled as another site', () => {
+		const example = rendered.indexOf('Real example, from a demo shop');
+		expect(example).toBeGreaterThan(-1);
+		expect(example).toBeLessThan(rendered.indexOf('options.map'));
+		expect(existsSync(join(process.cwd(), 'public/sample-finding-hidden-title.webp'))).toBe(true);
+	});
+});
+
+describe('the "not ready to pay" lead form', () => {
+	const form = readFileSync(join(process.cwd(), 'components/paywall/ask-qa-form.tsx'), 'utf8');
+	const send = vi.fn(async (_mail: Record<string, unknown>) => ({ error: null }));
+
+	beforeEach(() => {
+		vi.resetModules();
+		send.mockClear();
+		vi.doMock('resend', () => ({ Resend: class { emails = { send }; } }));
+		vi.doMock('@/lib/db/supabase', () => ({ getServiceSupabase: () => ({}) }));
+		vi.doMock('@/lib/api/form-rate-limit', () => ({ assertFormSubmitAllowed: async () => {} }));
+		vi.stubEnv('RESEND_API_KEY', 'test');
+		vi.stubEnv('FROM_EMAIL', 'test@example.com');
+	});
+	afterEach(() => {
+		vi.unstubAllEnvs();
+		for (const m of ['resend', '@/lib/db/supabase', '@/lib/api/form-rate-limit']) vi.doUnmock(m);
+	});
+
+	const lead = {
+		name: 'Jane Doe',
+		email: 'jane@example.com',
+		concern: 'Form does not send.\nAlso the menu <b>sticks</b>.',
+		websiteUrl: 'https://example-shop.com',
+	};
+
+	async function submit(body: unknown) {
+		const { POST } = await import('@/app/api/audit-enquiry/route');
+		return POST(request('/api/audit-enquiry', body));
+	}
+
+	it('says the reply carries a price, and never offers the work for nothing', () => {
+		expect(form).toContain('what it would cost');
+		expect(form.replace(/\/\*[\s\S]*?\*\//g, '')).not.toMatch(/\bfree\b/i);
+	});
+
+	it('delivers the message, with reply-to set and no mention of the $299 audit', async () => {
+		const res = await submit({ ...lead, source: 'plan_popup', company: '' });
+		expect(res.status).toBe(200);
+		expect(send).toHaveBeenCalledTimes(1);
+		const mail = send.mock.calls[0][0] as Record<string, string>;
+		expect(mail.to).toBe('contact@getqalaunch.com');
+		expect(mail.replyTo).toBe('jane@example.com');
+		expect(mail.subject).toBe('Popup lead — https://example-shop.com');
+		expect(mail.html).toContain('&lt;b&gt;sticks');
+		expect(mail.html + mail.text).not.toMatch(/\$299|3 business days/);
+	});
+
+	it('leaves the existing $299 enquiry alert as it was', async () => {
+		await submit(lead);
+		const mail = send.mock.calls[0][0] as Record<string, string>;
+		expect(mail.subject).toBe('Manual audit enquiry — https://example-shop.com');
+		expect(mail.html).toContain('Manual audit enquiry — $299');
+		expect(mail.text).toContain('3 business days');
+	});
+
+	it('drops a bot that fills the hidden field', async () => {
+		const res = await submit({ ...lead, source: 'plan_popup', company: 'Bot Ltd' });
+		expect(res.status).toBe(200);
+		expect(send).not.toHaveBeenCalled();
 	});
 });
