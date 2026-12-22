@@ -90,16 +90,16 @@ test('separates free, paid, and abandoned correctly', async () => {
 
 test('revenue uses list prices and ignores unpaid rows', async () => {
 	scanRows = [
-		scan({ package: 'basic', payment_status: 'paid' }), // 19
-		scan({ package: 'standard', payment_status: 'paid' }), // 49
-		scan({ package: 'premium', payment_status: 'paid' }), // 99
+		scan({ package: 'basic', payment_status: 'paid' }), // 7
+		scan({ package: 'standard', payment_status: 'paid' }), // 15
+		scan({ package: 'premium', payment_status: 'paid' }), // 30
 		scan({ package: 'premium', payment_status: 'pending' }), // not counted
 	];
 
 	const d = await loadAdminAnalytics('30d');
 
-	expect(d.summary.revenue).toBe(167);
-	expect(d.summary.abandonedRevenue).toBe(99);
+	expect(d.summary.revenue).toBe(52);
+	expect(d.summary.abandonedRevenue).toBe(30);
 });
 
 test('conversion and checkout-completion rates', async () => {

@@ -6,6 +6,7 @@ import { AppError, asyncHandler } from '@/lib/api/error';
 import { assertFormSubmitAllowed } from '@/lib/api/form-rate-limit';
 import { getServiceSupabase } from '@/lib/db/supabase';
 import { getClientIp } from '@/lib/api/scan-start-rate-limit';
+import { formatPackagePrice } from '@/components/pricing/pricing-plans';
 import { auditEnquirySchema } from '@/types/zod';
 
 export const runtime = 'nodejs';
@@ -75,7 +76,7 @@ export const POST = asyncHandler(async (req: Request) => {
 	const heading = fromPlanPopup ? 'Lead from the pricing popup' : 'Manual audit enquiry — $299';
 	const footer =
 		fromPlanPopup ?
-			'They saw the $19–$99 plans and asked for a person instead. The popup promised a reply with what you would test and what it would cost.'
+			`They saw the ${formatPackagePrice('basic')}–${formatPackagePrice('premium')} plans and asked for a person instead. The popup promised a reply with what you would test and what it would cost.`
 		:	'You promised 3 business days turnaround on the page.';
 
 	if (!process.env.RESEND_API_KEY || !process.env.FROM_EMAIL) {

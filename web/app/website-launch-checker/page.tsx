@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { formatPackagePrice } from '@/components/pricing/pricing-plans'
 
 import { CheckerPage } from '@/components/site-check/checker-page'
 import { SITE_URL } from '@/lib/seo/structured-data'
@@ -64,7 +65,7 @@ export default function Page() {
 					heading: 'What a launch checklist cannot be automated for',
 					paragraphs: [
 						'Everything above is visible in the files your server sends. The failures that cost you customers on launch day are not. A contact form can look perfect and deliver nothing. A "Buy" button can sit under a cookie banner on a phone. A menu can open on your laptop and do nothing in Safari. None of that appears in page source, which is why every result from this tool ends with a list of what it did not test.',
-						'Those checks need a browser that actually loads the page, clicks, types and watches what happens. That is what our paid report does, on desktop and at phone size, from $19. For the last layer, whether the email arrives, a real payment completes, or one customer can see another’s data, you need a person, and we do that too.',
+						`Those checks need a browser that actually loads the page, clicks, types and watches what happens. That is what our paid report does, on desktop and at phone size, from ${formatPackagePrice('basic')}. For the last layer, whether the email arrives, a real payment completes, or one customer can see another’s data, you need a person, and we do that too.`,
 					],
 				},
 				{

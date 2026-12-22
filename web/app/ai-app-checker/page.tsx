@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { formatPackagePrice } from '@/components/pricing/pricing-plans'
 
 import { CheckerPage } from '@/components/site-check/checker-page'
 import { SITE_URL } from '@/lib/seo/structured-data'
@@ -65,7 +66,7 @@ export default function Page() {
 					heading: 'What this does not check, and why',
 					paragraphs: [
 						'It does not test your database rules. If your app uses Supabase, the public "anon" key is supposed to be visible; what protects your data is row-level security on each table. The only way to test that from outside is to query your database, and we do not do that to an address typed into a public form. The result tells you where to look in your own dashboard instead.',
-						'It does not open your app in a browser either. So it cannot tell you whether the published version behaves like the preview did, whether the sign-up email arrives, or whether a button responds on a phone. Those are the problems builders’ own help pages are full of, and they need a real browser session, which is what our paid report runs from $19.',
+						`It does not open your app in a browser either. So it cannot tell you whether the published version behaves like the preview did, whether the sign-up email arrives, or whether a button responds on a phone. Those are the problems builders’ own help pages are full of, and they need a real browser session, which is what our paid report runs from ${formatPackagePrice('basic')}.`,
 					],
 				},
 				{
