@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { formatPackagePrice } from '@/components/pricing/pricing-plans'
 import Link from 'next/link'
 
 import { QaCostCalculator } from '@/components/qa-pricing/cost-calculator'
@@ -98,7 +99,7 @@ const FAQS = [
 	},
 	{
 		q: 'Is a cheap automated scan enough instead of hiring someone?',
-		a: 'For a small brochure site with no login, often yes, and our own scan starts at $19 — we would rather tell you that than take a few hundred dollars for work a crawler can do. It stops being enough the moment a human has to sign in, pay for something, or act as one role and not another. An automated tool cannot hold two sessions open and check that a seller cannot read a customer’s order, and that class of bug is the one that costs real money when it ships.',
+		a: `For a small brochure site with no login, often yes, and our own scan starts at ${formatPackagePrice('basic')} — we would rather tell you that than take a few hundred dollars for work a crawler can do. It stops being enough the moment a human has to sign in, pay for something, or act as one role and not another. An automated tool cannot hold two sessions open and check that a seller cannot read a customer’s order, and that class of bug is the one that costs real money when it ships.`,
 	},
 	{
 		q: 'Why are QA rates falling?',
@@ -284,7 +285,7 @@ export default function QaTestingCostPage() {
 							className='font-medium text-brand underline underline-offset-2'>
 							automated scan
 						</Link>{' '}
-						instead, take it at face value. We would rather you spent $19 and found
+						instead, take it at face value. We would rather you spent {formatPackagePrice('basic')} and found
 						nothing than $300 on work a crawler could have done.
 					</p>
 				</Section>

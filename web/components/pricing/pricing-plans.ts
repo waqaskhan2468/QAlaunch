@@ -14,12 +14,25 @@ export type CheckoutPackageSlug = "basic" | "standard" | "premium"
  * NEXT_PUBLIC_PADDLE_*_PRICE_ID, so these must match the Paddle catalog.
  */
 export const PACKAGE_PRICE_USD: Record<CheckoutPackageSlug, number> = {
+  basic: 7,
+  standard: 15,
+  premium: 30,
+}
+
+/**
+ * When the prices above took effect, and what they were before. Lowered on
+ * 2026-12-22 from $19 / $49 / $99: in five days of the paywall two visitors
+ * reached checkout and neither paid. Only the admin revenue estimate reads
+ * this, so a past sale is counted at what it actually sold for.
+ */
+export const PRICES_SINCE = "2026-12-22T00:00:00Z"
+export const PREVIOUS_PACKAGE_PRICE_USD: Record<CheckoutPackageSlug, number> = {
   basic: 19,
   standard: 49,
   premium: 99,
 }
 
-/** "$19" — a tier's list price as shown to people. */
+/** "$7" — a tier's list price as shown to people. */
 export function formatPackagePrice(slug: CheckoutPackageSlug): string {
   return `$${PACKAGE_PRICE_USD[slug]}`
 }

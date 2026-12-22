@@ -1,6 +1,10 @@
 import { getServiceSupabase } from '@/lib/db/supabase';
 import type { ScanPackage } from '@/types/zod';
-import { PACKAGE_PRICE_USD } from '@/components/pricing/pricing-plans';
+import {
+	PACKAGE_PRICE_USD,
+	PREVIOUS_PACKAGE_PRICE_USD,
+	PRICES_SINCE,
+} from '@/components/pricing/pricing-plans';
 
 /**
  * Read-only aggregations for the /admin dashboard.
@@ -14,15 +18,27 @@ import { PACKAGE_PRICE_USD } from '@/components/pricing/pricing-plans';
 const ROW_LIMIT = 5000;
 
 /**
- * List prices used for revenue estimates — actual charges are not stored, so
- * every paid scan is counted at today's list price, including ones sold at an
- * older price.
+ * List prices used for revenue estimates. Actual charges are not stored, so a
+ * paid scan is counted at the list price in force when it was created: the
+ * current one, or the one before PRICES_SINCE. Sales from before that earlier
+ * list (e.g. at $9) are still counted at $19.
  */
 const PACKAGE_PRICE: Record<string, number> = {
 	free: 0,
 	...PACKAGE_PRICE_USD,
 	enterprise: 0, // custom-quoted; excluded from estimates
 };
+const PREVIOUS_PACKAGE_PRICE: Record<string, number> = {
+	...PACKAGE_PRICE,
+	...PREVIOUS_PACKAGE_PRICE_USD,
+};
+const PRICES_SINCE_MS = Date.parse(PRICES_SINCE);
+
+export function listPriceOf(scan: { package: string | null; created_at: string }): number {
+	const table =
+		Date.parse(scan.created_at) < PRICES_SINCE_MS ? PREVIOUS_PACKAGE_PRICE : PACKAGE_PRICE;
+	return table[scan.package ?? ''] ?? 0;
+}
 
 export const RANGES = {
 	today: { label: 'Today', days: 0 },
@@ -201,7 +217,7 @@ export async function loadAdminAnalytics(range: RangeKey) {
 	const paidFromFreeScan = paidCompleted.filter((s) => sourceScanIdOf.has(s.id)).length;
 
 	const revenue = paidCompleted.reduce(
-		(sum, s) => sum + (PACKAGE_PRICE[s.package ?? ''] ?? 0),
+		(sum, s) => sum + (listPriceOf(s)),
 		0,
 	);
 
@@ -232,7 +248,7 @@ export async function loadAdminAnalytics(range: RangeKey) {
 			entry.paidStarted += 1;
 			if (scan.payment_status === 'paid') {
 				entry.paid += 1;
-				entry.revenue += PACKAGE_PRICE[scan.package ?? ''] ?? 0;
+				entry.revenue += listPriceOf(scan);
 			}
 		}
 		byDayMap.set(day, entry);
@@ -245,7 +261,7 @@ export async function loadAdminAnalytics(range: RangeKey) {
 		const pkg = scan.package ?? 'unknown';
 		const entry = packageMap.get(pkg) ?? { pkg, count: 0, revenue: 0 };
 		entry.count += 1;
-		entry.revenue += PACKAGE_PRICE[pkg] ?? 0;
+		entry.revenue += listPriceOf(scan);
 		packageMap.set(pkg, entry);
 	}
 	const byPackage = [...packageMap.values()].sort((a, b) => b.count - a.count);
@@ -454,7 +470,7 @@ export async function loadAdminAnalytics(range: RangeKey) {
 		pkg: s.package ?? 'unknown',
 		email: s.user_email,
 		createdAt: s.created_at,
-		potentialRevenue: PACKAGE_PRICE[s.package ?? ''] ?? 0,
+		potentialRevenue: listPriceOf(s),
 		recoverySentAt: s.recovery_sent_at ?? null,
 		recoveryExpired:
 			!s.recovery_sent_at &&
@@ -483,7 +499,7 @@ export async function loadAdminAnalytics(range: RangeKey) {
 		entry.scans += 1;
 		if (scan.payment_status === 'paid') {
 			entry.paid += 1;
-			entry.revenue += PACKAGE_PRICE[scan.package ?? ''] ?? 0;
+			entry.revenue += listPriceOf(scan);
 		}
 		sourceMap.set(source, entry);
 	}
@@ -527,7 +543,7 @@ export async function loadAdminAnalytics(range: RangeKey) {
 			abandonedCheckouts: abandoned.length,
 			recoveryEmailsSent,
 			abandonedRevenue: abandoned.reduce(
-				(sum, s) => sum + (PACKAGE_PRICE[s.package ?? ''] ?? 0),
+				(sum, s) => sum + (listPriceOf(s)),
 				0,
 			),
 			revenue,
