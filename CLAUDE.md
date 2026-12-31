@@ -41,17 +41,20 @@ needs those numbers, ask the owner for them.
   Supabase variables. That is expected; any other failure is real.
 - There are no credentials in the repo. Without them, scans, payment, email and
   `/admin` cannot be exercised end to end. Say so instead of assuming.
-- `next build` failing with "next/font/google queries have exactly one entry"
-  is a stale `.next`, not a font or network fault. Stop the dev server, move
-  `.next` aside and rebuild. It has once needed doing twice.
+- Builds fail now and then, locally and probably on Vercel, with
+  "next/font/google queries have exactly one entry". Likely cause, tested
+  2026-12-31: `web/app/layout.tsx` fetches its fonts from Google at build time,
+  and Google sometimes (about 1 in 16 requests) answers with
+  `/l/font?kit=…&skey=…` addresses that this Next.js version cannot parse. It is
+  not the app code. Move `.next` aside and build again. The Vercel log itself
+  has not been read.
 - Database changes are `web/supabase/*.sql` files that the owner applies by
   hand. There is no migration runner.
 - Release flow: commit on `staging`, push, `git merge --no-ff staging` into
   `main`, push. Vercel deploys `main` to production in about 1.5 to 3 minutes.
 - After every push, check that the deploy succeeded (the Vercel status on the
-  commit in GitHub). On 2026-12-31 a build failed and the same code passed on
-  retry. If it fails, build a clean clone; if that passes, retry once with an
-  empty commit. A failed deploy leaves the previous version live.
+  commit in GitHub). If it failed and a clean clone builds, retry with an empty
+  commit. A failed deploy leaves the previous version live.
 
 ## Changing a price
 
@@ -125,10 +128,13 @@ Owner:
 
 Claude, only once the owner says yes:
 
-1. Checkout page: on phones, put the website, email and pay button before the
+1. Host the three fonts in the repo with `next/font/local` (same families and
+   weights), so builds stop depending on Google. Check that the pages look the
+   same.
+2. Checkout page: on phones, put the website, email and pay button before the
    plan details, and change "Most popular" to "Recommended"
    (`web/components/checkout/`, and `web/components/pricing/pricing-grid.tsx`).
    Useful, but most checkout visitors were on computers, so this is not the
    main leak.
-2. Choose the next popup or offer change from the query result, not by guessing.
-3. An admin view of the paywall funnel, so the owner does not need SQL.
+3. Choose the next popup or offer change from the query result, not by guessing.
+4. An admin view of the paywall funnel, so the owner does not need SQL.
