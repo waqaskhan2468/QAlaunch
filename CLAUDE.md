@@ -48,6 +48,10 @@ needs those numbers, ask the owner for them.
   hand. There is no migration runner.
 - Release flow: commit on `staging`, push, `git merge --no-ff staging` into
   `main`, push. Vercel deploys `main` to production in about 1.5 to 3 minutes.
+- After every push, check that the deploy succeeded (the Vercel status on the
+  commit in GitHub). On 2026-12-31 a build failed and the same code passed on
+  retry. If it fails, build a clean clone; if that passes, retry once with an
+  empty commit. A failed deploy leaves the previous version live.
 
 ## Changing a price
 
